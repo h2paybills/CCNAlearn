@@ -1,0 +1,968 @@
+[
+  {
+    "id": "ex-w1-mc-1",
+    "worldId": 1,
+    "type": "multiple-choice",
+    "prompt": "¿Qué dispositivo de red inspecciona tráfico hasta la Capa 7 (aplicación), integra IPS y aplica políticas basadas en identidad de usuario?",
+    "options": [
+      "Switch Capa 2 tradicional",
+      "Next-Generation Firewall (NGFW)",
+      "Hub Ethernet repetidor",
+      "Access Point autónomo"
+    ],
+    "correctIndex": 1,
+    "hint": "Combina filtrado stateful clásico con inspección profunda de aplicaciones e IPS.",
+    "explanation": "Un NGFW (Next-Generation Firewall) va más allá de puertos e IP: inspecciona aplicaciones (Capa 7), integra prevención de intrusiones (IPS) y políticas por usuario.",
+    "xp": 20
+  },
+  {
+    "id": "ex-w1-mc-2",
+    "worldId": 1,
+    "type": "multiple-choice",
+    "prompt": "Al conectar dos edificios separados por 1.8 km, ¿qué tipo de cableado físico debes elegir para evitar atenuación excesiva?",
+    "options": [
+      "Cable UTP Cat 6 (cobre)",
+      "Fibra óptica multimodo (MMF)",
+      "Fibra óptica monomodo (SMF)",
+      "Cable coaxial STP"
+    ],
+    "correctIndex": 2,
+    "hint": "El cobre llega a 100 m; la multimodo suele cubrir cientos de metros; para kilómetros se usa láser de un solo haz.",
+    "explanation": "La fibra monomodo (SMF) utiliza un núcleo estrecho (~9 µm) y láser, permitiendo distancias de varios kilómetros con mínima dispersión modal.",
+    "xp": 20
+  },
+  {
+    "id": "ex-w1-topo-1",
+    "worldId": 1,
+    "type": "topology-id",
+    "prompt": "Observa el diagrama de centro de datos. Cada switch de acceso (Leaf) se conecta a todos los switches centrales (Spine), pero los Leaf nunca se conectan entre sí. ¿Qué topología es?",
+    "diagram": "spine-leaf",
+    "options": [
+      "Topología en Bus lineal",
+      "Arquitectura Spine-Leaf",
+      "Topología en Anillo Token",
+      "Red SOHO doméstica"
+    ],
+    "correctIndex": 1,
+    "hint": "Ofrece latencia predecible de dos saltos para tráfico Este-Oeste en centros de datos modernos.",
+    "explanation": "Spine-Leaf (arquitectura Clos) garantiza que cualquier servidor esté siempre a exactamente el mismo número de saltos de otro, ideal para tráfico Este-Oeste.",
+    "xp": 25
+  },
+  {
+    "id": "ex-w1-topo-2",
+    "worldId": 1,
+    "type": "topology-id",
+    "prompt": "Identifica esta topología WAN donde cada sucursal tiene un enlace directo hacia TODAS las demás sedes (n(n-1)/2 enlaces).",
+    "diagram": "full-mesh",
+    "options": [
+      "Estrella (Hub-and-Spoke)",
+      "Malla Completa (Full Mesh)",
+      "Topología SOHO",
+      "Spine-Leaf"
+    ],
+    "correctIndex": 1,
+    "hint": "Ofrece máxima redundancia tolerando fallos de múltiples enlaces simultáneos.",
+    "explanation": "En una Malla Completa (Full Mesh), todos los nodos se interconectan directamente entre sí, maximizando la redundancia pero elevando el costo de enlaces.",
+    "xp": 25
+  },
+  {
+    "id": "ex-w1-drag-1",
+    "worldId": 1,
+    "type": "drag-drop",
+    "prompt": "Clasifica cada característica o componente según el medio físico al que pertenece.",
+    "buckets": [
+      { "id": "fiber", "label": "Fibra Óptica (SMF/MMF)" },
+      { "id": "copper", "label": "Cobre (UTP/STP)" }
+    ],
+    "items": [
+      { "id": "i1", "label": "Inmune a interferencia EMI/RFI", "correctBucket": "fiber" },
+      { "id": "i2", "label": "Límite estándar de 100 metros", "correctBucket": "copper" },
+      { "id": "i3", "label": "Transmite pulsos de luz (láser/LED)", "correctBucket": "fiber" },
+      { "id": "i4", "label": "Conector RJ-45 y soporte PoE", "correctBucket": "copper" }
+    ],
+    "hint": "El cobre conduce electricidad (PoE) pero sufre EMI y límite de 100 m.",
+    "explanation": "La fibra usa luz e inmunidad total frente a EMI para largas distancias, mientras que UTP/STP usa pulsos eléctricos sobre RJ-45 hasta 100 metros.",
+    "xp": 30
+  },
+  {
+    "id": "ex-w1-spot-1",
+    "worldId": 1,
+    "type": "spot-error",
+    "prompt": "Un usuario reporta lentitud severa y colisiones tardías en el enlace hacia un servidor Full-Duplex. Toca la línea con el error de configuración en la interfaz del switch.",
+    "deviceLabel": "SW-ACCESO (config-if)",
+    "configLines": [
+      "interface GigabitEthernet0/12",
+      " description SERVIDOR-ERP",
+      " speed 100",
+      " duplex half",
+      " no shutdown"
+    ],
+    "errorLineIndex": 3,
+    "correctedLine": " duplex full",
+    "hint": "Un extremo en Full-Duplex y el otro en Half-Duplex genera un duplex mismatch.",
+    "explanation": "Forzar 'duplex half' cuando el servidor opera en Full-Duplex provoca un Duplex Mismatch, generando colisiones tardías (late collisions) y errores FCS.",
+    "xp": 25
+  },
+  {
+    "id": "ex-w1-match-1",
+    "worldId": 1,
+    "type": "matching",
+    "prompt": "Empareja cada capa del modelo OSI con su PDU (Unidad de Datos de Protocolo) correspondiente.",
+    "pairs": [
+      { "left": "Capa 4 — Transporte", "right": "Segmento / Datagrama" },
+      { "left": "Capa 3 — Red", "right": "Paquete" },
+      { "left": "Capa 2 — Enlace de Datos", "right": "Trama (Frame)" },
+      { "left": "Capa 1 — Física", "right": "Bits" }
+    ],
+    "hint": "Recuerda el orden descendente: Datos → Segmento → Paquete → Trama → Bits.",
+    "explanation": "Durante el encapsulamiento cada capa agrega su encabezado y cambia el nombre de la PDU: Segmento (L4), Paquete (L3), Trama (L2) y Bits (L1).",
+    "xp": 30
+  },
+  {
+    "id": "ex-w1-order-1",
+    "worldId": 1,
+    "type": "ordering",
+    "prompt": "Ordena de arriba hacia abajo el proceso de encapsulamiento al enviar un correo electrónico desde tu PC a la red.",
+    "steps": [
+      "Aplicación genera Datos de usuario",
+      "Transporte encapsula en Segmento (puertos TCP/UDP)",
+      "Red encapsula en Paquete (IP origen/destino)",
+      "Enlace encapsula en Trama (MAC origen/destino + FCS)",
+      "Física convierte la trama en Bits sobre el medio"
+    ],
+    "hint": "El encapsulamiento baja desde Capa 7 hasta Capa 1 antes de salir por el cable.",
+    "explanation": "El host emisor encapsula de Capa 7 a Capa 1 (Datos → Segmento → Paquete → Trama → Bits). El receptor desencapsula en orden inverso.",
+    "xp": 30
+  },
+  {
+    "id": "ex-w1-fill-1",
+    "worldId": 1,
+    "type": "fill-command",
+    "prompt": "Completa el comando Cisco IOS para verificar rápidamente el estado L1/L2 y las direcciones IP de todas las interfaces del router.",
+    "cliPrompt": "R1#",
+    "template": "show ip ___ brief",
+    "acceptedAnswers": ["interface", "int"],
+    "wordBank": ["interface", "route", "vlan", "arp"],
+    "hint": "Es el comando de diagnóstico rápido más usado en CCNA para ver Status y Protocol.",
+    "explanation": "'show ip interface brief' muestra IP, estado físico (Status) y estado de protocolo de enlace (Protocol) de todas las interfaces en una tabla compacta.",
+    "xp": 20
+  },
+  {
+    "id": "ex-w1-lab-1",
+    "worldId": 1,
+    "type": "cli-lab",
+    "prompt": "Laboratorio CLI: Usa la terminal Cisco IOS para entrar en modo privilegiado, revisar las interfaces y hacer ping a 10.0.0.10.",
+    "labId": "lab-w1-basics",
+    "hint": "Escribe enable, luego show ip interface brief y finalmente ping 10.0.0.10.",
+    "explanation": "¡Excelente trabajo en CLI! Dominar el paso de modo usuario (>) a privilegiado (#) y verificar interfaces con ping es la base de todo diagnóstico CCNA.",
+    "xp": 40
+  },
+
+  {
+    "id": "ex-w2-mc-1",
+    "worldId": 2,
+    "type": "multiple-choice",
+    "prompt": "¿Cuál de las siguientes direcciones IPv4 pertenece a un rango privado según RFC 1918?",
+    "options": [
+      "172.32.10.5",
+      "192.169.1.10",
+      "172.24.80.12",
+      "11.0.0.1"
+    ],
+    "correctIndex": 2,
+    "hint": "Los rangos RFC 1918 son 10.0.0.0/8, 172.16.0.0/12 (172.16–172.31) y 192.168.0.0/16.",
+    "explanation": "172.24.80.12 está dentro del bloque privado 172.16.0.0 – 172.31.255.255 (/12). 172.32.x.x y 192.169.x.x son direcciones públicas.",
+    "xp": 20
+  },
+  {
+    "id": "ex-w2-drag-1",
+    "worldId": 2,
+    "type": "drag-drop",
+    "prompt": "Clasifica cada dirección IPv4 en Privada (RFC 1918) o Pública enrutable en Internet.",
+    "buckets": [
+      { "id": "private", "label": "Privada (RFC 1918)" },
+      { "id": "public", "label": "Pública" }
+    ],
+    "items": [
+      { "id": "ip1", "label": "10.45.12.8", "correctBucket": "private" },
+      { "id": "ip2", "label": "172.31.255.1", "correctBucket": "private" },
+      { "id": "ip3", "label": "172.32.0.1", "correctBucket": "public" },
+      { "id": "ip4", "label": "8.8.8.8", "correctBucket": "public" }
+    ],
+    "hint": "Cuidado con el límite superior del bloque 172.16.0.0/12: termina en 172.31.255.255.",
+    "explanation": "10.0.0.0/8, 172.16.0.0/12 y 192.168.0.0/16 son privadas; cualquier dirección fuera de esos rangos (como 172.32.0.1 u 8.8.8.8) es pública.",
+    "xp": 30
+  },
+  {
+    "id": "ex-w2-sub-1",
+    "worldId": 2,
+    "type": "subnet-calc",
+    "prompt": "Calcula la dirección de RED (Network ID) para el host 192.168.10.75/26.",
+    "cidrInput": "192.168.10.75/26",
+    "questionMode": "network",
+    "expectedAnswer": "192.168.10.64",
+    "placeholder": "Ej. 192.168.10.64",
+    "hint": "Una máscara /26 tiene saltos de bloque de 64 en el último octeto: .0, .64, .128, .192.",
+    "explanation": "Con /26 (255.255.255.192), el tamaño del bloque es 256 - 192 = 64. El valor 75 cae en el bloque 64–127, por lo que la red es 192.168.10.64.",
+    "xp": 35
+  },
+  {
+    "id": "ex-w2-sub-2",
+    "worldId": 2,
+    "type": "subnet-calc",
+    "prompt": "Calcula la dirección de BROADCAST de la subred 10.10.20.140/27.",
+    "cidrInput": "10.10.20.140/27",
+    "questionMode": "broadcast",
+    "expectedAnswer": "10.10.20.159",
+    "placeholder": "Ej. 10.10.20.159",
+    "hint": "Un prefijo /27 avanza en bloques de 32: .0, .32, .64, .96, .128, .160.",
+    "explanation": "140 pertenece al bloque .128 – .159 (la siguiente subred empieza en .160). Por tanto, el broadcast es 10.10.20.159.",
+    "xp": 35
+  },
+  {
+    "id": "ex-w2-sub-3",
+    "worldId": 2,
+    "type": "subnet-calc",
+    "prompt": "Diseño VLSM: Necesitas una subred para 50 hosts en la oficina de ventas sin desperdiciar IPs. ¿Qué prefijo CIDR mínimo debes usar?",
+    "cidrInput": "192.168.50.0/24",
+    "questionMode": "vlsm-prefix",
+    "requiredHosts": 50,
+    "expectedAnswer": "/26",
+    "placeholder": "Ej. /26",
+    "hint": "Usa la fórmula 2^h - 2 >= 50. Con h=6 bits de host obtienes 62 direcciones utilizables.",
+    "explanation": "2^5 - 2 = 30 (insuficiente). 2^6 - 2 = 62 hosts útiles (suficiente). 32 - 6 bits de host = prefijo /26.",
+    "xp": 35
+  },
+  {
+    "id": "ex-w2-sub-4",
+    "worldId": 2,
+    "type": "subnet-calc",
+    "prompt": "¿Cuántos hosts utilizables admite un enlace punto a punto configurado con prefijo /30?",
+    "cidrInput": "172.16.0.0/30",
+    "questionMode": "usable-hosts",
+    "expectedAnswer": "2",
+    "placeholder": "Ej. 2",
+    "hint": "Quedan 2 bits de host: 2^2 - 2.",
+    "explanation": "Un /30 tiene 4 direcciones totales (red, 2 hosts útiles y broadcast), ideal para enlaces punto a punto entre dos routers.",
+    "xp": 25
+  },
+  {
+    "id": "ex-w2-match-1",
+    "worldId": 2,
+    "type": "matching",
+    "prompt": "Empareja cada prefijo IPv6 con su tipo de dirección correspondiente.",
+    "pairs": [
+      { "left": "2000::/3", "right": "Global Unicast (enrutable en Internet)" },
+      { "left": "FC00::/7 (FD00::/8)", "right": "Unique Local (privada interna)" },
+      { "left": "FE80::/10", "right": "Link-Local (solo enlace local)" },
+      { "left": "FF00::/8", "right": "Multicast (reemplaza broadcast)" }
+    ],
+    "hint": "FE80 es obligatoria en cada interfaz IPv6 activa; FF00 identifica tráfico multicast.",
+    "explanation": "En IPv6 no existe broadcast: se usan Global Unicast (2000::/3), Unique Local (FC00::/7), Link-Local (FE80::/10) y Multicast (FF00::/8).",
+    "xp": 30
+  },
+  {
+    "id": "ex-w2-fill-1",
+    "worldId": 2,
+    "type": "fill-command",
+    "prompt": "Completa el comando para acortar correctamente la dirección IPv6 2001:0db8:0000:0000:0000:0000:0042:0001.",
+    "cliPrompt": "IPv6>",
+    "template": "2001:db8:___:42:1",
+    "acceptedAnswers": [":", "::"],
+    "wordBank": [":", "0:0", "0000", "::0"],
+    "hint": "El doble colon (::) puede reemplazar una sola secuencia contigua de bloques de ceros.",
+    "explanation": "Quitando ceros a la izquierda en cada hexteto y comprimiendo los cuatro bloques de ceros con '::' obtenemos 2001:db8::42:1.",
+    "xp": 25
+  },
+  {
+    "id": "ex-w2-lab-1",
+    "worldId": 2,
+    "type": "cli-lab",
+    "prompt": "Laboratorio CLI: Cambia el nombre del router a R-SUCURSAL, configura Gi0/0 con 172.16.10.1/26 y levanta la interfaz.",
+    "labId": "lab-w2-ip-config",
+    "hint": "conf t → hostname R-SUCURSAL → int g0/0 → ip address 172.16.10.1 255.255.255.192 → no shutdown.",
+    "explanation": "Las interfaces de un router Cisco vienen administrativamente apagadas por defecto; aplicar la máscara /26 correcta y 'no shutdown' las pone activas.",
+    "xp": 45
+  },
+
+  {
+    "id": "ex-w3-mc-1",
+    "worldId": 3,
+    "type": "multiple-choice",
+    "prompt": "¿Cómo llena un switch Ethernet Capa 2 su tabla de direcciones MAC (tabla CAM)?",
+    "options": [
+      "Examinando la dirección MAC de destino de cada trama entrante",
+      "Examinando la dirección MAC de origen de cada trama entrante",
+      "Consultando al servidor DNS de la LAN",
+      "Mediante paquetes Hello de OSPF"
+    ],
+    "correctIndex": 1,
+    "hint": "El switch aprende dónde vive un dispositivo al escucharlo hablar, no al adivinar su destino.",
+    "explanation": "El switch aprende registrando la MAC de ORIGEN junto con el puerto de entrada y VLAN; luego consulta la MAC de DESTINO para decidir si reenviar o inundar (flood).",
+    "xp": 20
+  },
+  {
+    "id": "ex-w3-match-1",
+    "worldId": 3,
+    "type": "matching",
+    "prompt": "Empareja cada protocolo o funcionalidad de Capa 2 con su función principal.",
+    "pairs": [
+      { "left": "802.1Q", "right": "Etiquetado de múltiples VLANs en enlaces Trunk" },
+      { "left": "LACP (802.3ad)", "right": "Agrupación estándar de enlaces (EtherChannel)" },
+      { "left": "LLDP (802.1AB)", "right": "Descubrimiento de vecinos estándar abierto" },
+      { "left": "BPDU Guard", "right": "Deshabilita un puerto PortFast si recibe una BPDU" }
+    ],
+    "hint": "LACP y LLDP son estándares IEEE abiertos, a diferencia de PAgP y CDP que son propietarios de Cisco.",
+    "explanation": "802.1Q etiqueta tramas VLAN, LACP negocia EtherChannel abierto, LLDP descubre vecinos multivendedor y BPDU Guard protege contra switches no autorizados.",
+    "xp": 30
+  },
+  {
+    "id": "ex-w3-fill-1",
+    "worldId": 3,
+    "type": "fill-command",
+    "prompt": "Completa el comando para asignar el puerto FastEthernet0/5 a la VLAN 20 en modo acceso.",
+    "cliPrompt": "SW1(config-if)#",
+    "template": "switchport ___ vlan 20",
+    "acceptedAnswers": ["access"],
+    "wordBank": ["access", "trunk", "native", "voice"],
+    "hint": "Un puerto conectado a un PC final utiliza modo acceso.",
+    "explanation": "'switchport mode access' seguido de 'switchport access vlan 20' vincula el puerto de usuario final a la VLAN 20.",
+    "xp": 20
+  },
+  {
+    "id": "ex-w3-spot-1",
+    "worldId": 3,
+    "type": "spot-error",
+    "prompt": "Un enlace EtherChannel LACP entre SW1 y SW2 no se forma. SW2 está configurado como 'passive'. Detecta la línea problemática en SW1.",
+    "deviceLabel": "SW1 (config-if-range)",
+    "configLines": [
+      "interface range GigabitEthernet0/1 - 2",
+      " switchport mode trunk",
+      " switchport trunk allowed vlan 10,20",
+      " channel-group 1 mode passive",
+      " no shutdown"
+    ],
+    "errorLineIndex": 3,
+    "correctedLine": " channel-group 1 mode active",
+    "hint": "Dos extremos en modo LACP passive esperan eternamente; al menos uno debe iniciar la negociación.",
+    "explanation": "En LACP, passive + passive nunca levanta el EtherChannel. Al menos uno de los switches debe configurarse en modo 'active'.",
+    "xp": 30
+  },
+  {
+    "id": "ex-w3-topo-1",
+    "worldId": 3,
+    "type": "topology-id",
+    "prompt": "Observa este enlace entre dos switches donde viajan simultáneamente tramas etiquetadas de VLAN 10, VLAN 20 y tráfico sin etiqueta de la VLAN Nativa 99. ¿Qué tipo de enlace representa?",
+    "diagram": "vlan-trunk",
+    "options": [
+      "Puerto Access estándar",
+      "Enlace Trunk IEEE 802.1Q",
+      "Túnel IPsec VPN",
+      "Interfaz Loopback L3"
+    ],
+    "correctIndex": 1,
+    "hint": "Inserta una etiqueta de 4 bytes en la trama Ethernet excepto para la VLAN nativa.",
+    "explanation": "Un enlace Trunk 802.1Q transporta múltiples VLANs entre switches o hacia un router agregando un tag de 4 bytes (VID de 12 bits).",
+    "xp": 25
+  },
+  {
+    "id": "ex-w3-order-1",
+    "worldId": 3,
+    "type": "ordering",
+    "prompt": "Ordena los pasos del proceso de elección y convergencia de Spanning Tree Protocol (STP/RSTP).",
+    "steps": [
+      "Elegir un único Root Bridge (menor Bridge ID: Prioridad + MAC)",
+      "Cada switch no-raíz elige un único Root Port (menor costo al Root)",
+      "En cada segmento se elige un Designated Port",
+      "Los puertos redundantes restantes pasan a estado Blocking/Discarding"
+    ],
+    "hint": "Primero se elige al rey (Root Bridge), luego la mejor ruta hacia él, y al final se bloquean bucles.",
+    "explanation": "STP evita bucles de Capa 2 eligiendo primero el Root Bridge, luego Root Ports, Designated Ports y bloqueando los enlaces redundantes sobrantes.",
+    "xp": 30
+  },
+  {
+    "id": "ex-w3-drag-1",
+    "worldId": 3,
+    "type": "drag-drop",
+    "prompt": "Clasifica estos protocolos de Capa 2 según si son Propietarios de Cisco o Estándar Abierto IEEE.",
+    "buckets": [
+      { "id": "cisco", "label": "Propietario Cisco" },
+      { "id": "ieee", "label": "Estándar Abierto IEEE" }
+    ],
+    "items": [
+      { "id": "c1", "label": "CDP (Discovery)", "correctBucket": "cisco" },
+      { "id": "c2", "label": "PAgP (EtherChannel)", "correctBucket": "cisco" },
+      { "id": "c3", "label": "LLDP (802.1AB)", "correctBucket": "ieee" },
+      { "id": "c4", "label": "LACP (802.3ad)", "correctBucket": "ieee" }
+    ],
+    "hint": "CDP y PAgP fueron creados por Cisco; LLDP y LACP son estándares abiertos multivendedor.",
+    "explanation": "En redes heterogéneas (Cisco + Juniper/Aruba) debes utilizar los estándares abiertos LLDP y LACP.",
+    "xp": 25
+  },
+  {
+    "id": "ex-w3-lab-1",
+    "worldId": 3,
+    "type": "cli-lab",
+    "prompt": "Laboratorio CLI: Crea la VLAN 20 con nombre VENTAS en SW1 y verifica el resultado con show vlan brief.",
+    "labId": "lab-w3-vlan",
+    "hint": "conf t → vlan 20 → name VENTAS → end → show vlan brief.",
+    "explanation": "Crear y nombrar las VLANs de forma consistente mantiene organizada la segmentación de dominios de broadcast en Capa 2.",
+    "xp": 45
+  },
+
+  {
+    "id": "ex-w4-mc-1",
+    "worldId": 4,
+    "type": "multiple-choice",
+    "prompt": "Un router tiene rutas hacia 10.1.0.0/16 (OSPF), 10.1.2.0/24 (RIP) y 10.1.2.0/26 (EIGRP). ¿Qué ruta elegirá para reenviar un paquete destinado a 10.1.2.15?",
+    "options": [
+      "10.1.0.0/16 porque OSPF tiene menor costo",
+      "10.1.2.0/26 por la regla de longitud de prefijo más larga (Longest Prefix Match)",
+      "10.1.2.0/24 porque RIP evalúa saltos",
+      "Descarta el paquete por conflicto de protocolos"
+    ],
+    "correctIndex": 1,
+    "hint": "Antes de mirar la Distancia Administrativa o la métrica, el router siempre busca la coincidencia más específica.",
+    "explanation": "Longest Prefix Match (LPM) siempre gana sobre la Distancia Administrativa: /26 es más específico que /24 y /16.",
+    "xp": 25
+  },
+  {
+    "id": "ex-w4-topo-1",
+    "worldId": 4,
+    "type": "topology-id",
+    "prompt": "Un router usa subinterfaces lógicas (Gi0/0.10 y Gi0/0.20) con encapsulación dot1Q sobre un único cable físico conectado a un switch Trunk. ¿Qué arquitectura Inter-VLAN es?",
+    "diagram": "router-on-a-stick",
+    "options": [
+      "Switch Multicapa con SVIs",
+      "Router-on-a-Stick (ROAS)",
+      "EtherChannel Capa 3",
+      "Enrutamiento OSPF Multi-área"
+    ],
+    "correctIndex": 1,
+    "hint": "Un solo enlace físico (el 'palo' o stick) transporta múltiples VLANs hacia subinterfaces del router.",
+    "explanation": "Router-on-a-Stick permite enrutar entre VLANs usando un único enlace trunk hacia un router configurado con subinterfaces 802.1Q.",
+    "xp": 25
+  },
+  {
+    "id": "ex-w4-fill-1",
+    "worldId": 4,
+    "type": "fill-command",
+    "prompt": "Completa el comando para configurar una ruta estática flotante de respaldo con Distancia Administrativa 5 hacia la red 192.168.40.0/24.",
+    "cliPrompt": "R1(config)#",
+    "template": "ip route 192.168.40.0 255.255.255.0 10.0.0.2 ___",
+    "acceptedAnswers": ["5"],
+    "wordBank": ["5", "1", "110", "0"],
+    "hint": "La ruta estática principal tiene AD=1; una flotante usa un número mayor al final del comando.",
+    "explanation": "Añadir una Distancia Administrativa mayor (ej. 5) hace que la ruta solo entre a la tabla de enrutamiento si falla la ruta principal (AD 1).",
+    "xp": 25
+  },
+  {
+    "id": "ex-w4-spot-1",
+    "worldId": 4,
+    "type": "spot-error",
+    "prompt": "Dos routers en el mismo segmento Ethernet no logran formar vecindad OSPFv2. Toca la línea de R2 que impide la adyacencia con R1 (que está en Área 0).",
+    "deviceLabel": "R2 (config-router)",
+    "configLines": [
+      "router ospf 1",
+      " router-id 2.2.2.2",
+      " network 10.0.12.0 0.0.0.3 area 1",
+      " passive-interface GigabitEthernet0/1"
+    ],
+    "errorLineIndex": 2,
+    "correctedLine": " network 10.0.12.0 0.0.0.3 area 0",
+    "hint": "Para formar vecindad OSPF, ambos vecinos deben coincidir en Área, Timers, Subred y Autenticación.",
+    "explanation": "Un desajuste de Área (Area 1 vs Area 0) impide por completo la formación de la adyacencia OSPF.",
+    "xp": 30
+  },
+  {
+    "id": "ex-w4-order-1",
+    "worldId": 4,
+    "type": "ordering",
+    "prompt": "Ordena las distancias administrativas (AD) por defecto de Cisco de MAYOR confiabilidad (número menor) a MENOR confiabilidad.",
+    "steps": [
+      "Directamente conectada (AD 0)",
+      "Ruta Estática (AD 1)",
+      "EIGRP interno (AD 90)",
+      "OSPF (AD 110)",
+      "RIP (AD 120)"
+    ],
+    "hint": "Menor valor numérico de Distancia Administrativa significa fuente de enrutamiento más confiable.",
+    "explanation": "Cisco prioriza fuentes con menor AD: Conectada (0) < Estática (1) < EIGRP (90) < OSPF (110) < RIP (120).",
+    "xp": 30
+  },
+  {
+    "id": "ex-w4-match-1",
+    "worldId": 4,
+    "type": "matching",
+    "prompt": "Empareja cada concepto de OSPFv2 con su definición técnica.",
+    "pairs": [
+      { "left": "Costo OSPF", "right": "Ancho de banda de referencia / ancho de banda de interfaz" },
+      { "left": "DR / BDR", "right": "Reducen adyacencias en redes Ethernet multiacceso" },
+      { "left": "Router ID", "right": "Identificador de 32 bits (manual > Loopback > IP física)" },
+      { "left": "Multicast 224.0.0.5", "right": "Dirección AllSPFRouters para paquetes Hello" }
+    ],
+    "hint": "OSPF usa el algoritmo SPF (Dijkstra) y calcula su métrica con el Costo basado en ancho de banda.",
+    "explanation": "Estos cuatro pilares resumen el comportamiento de OSPFv2 de área única en el examen CCNA 200-301.",
+    "xp": 30
+  },
+  {
+    "id": "ex-w4-lab-1",
+    "worldId": 4,
+    "type": "cli-lab",
+    "prompt": "Laboratorio CLI: Configura la ruta por defecto 0.0.0.0/0 hacia el siguiente salto 203.0.113.2 y verifica la tabla con show ip route.",
+    "labId": "lab-w4-routing",
+    "hint": "conf t → ip route 0.0.0.0 0.0.0.0 203.0.113.2 → end → show ip route.",
+    "explanation": "La ruta por defecto (S* 0.0.0.0/0) actúa como Gateway of Last Resort para enviar tráfico hacia Internet.",
+    "xp": 45
+  },
+
+  {
+    "id": "ex-w5-mc-1",
+    "worldId": 5,
+    "type": "multiple-choice",
+    "prompt": "En la banda Wi-Fi de 2.4 GHz (región Américas/FCC), ¿cuáles son los tres canales completamente NO solapados?",
+    "options": [
+      "Canales 1, 5 y 9",
+      "Canales 1, 6 y 11",
+      "Canales 2, 7 y 12",
+      "Canales 36, 40 y 44"
+    ],
+    "correctIndex": 1,
+    "hint": "Cada canal ocupa ~22 MHz y los centros están separados por 5 MHz.",
+    "explanation": "Los canales 1, 6 y 11 no se superponen en frecuencia en 2.4 GHz, evitando la interferencia de canal adyacente.",
+    "xp": 20
+  },
+  {
+    "id": "ex-w5-mc-2",
+    "worldId": 5,
+    "type": "multiple-choice",
+    "prompt": "¿Qué protocolo de cifrado y protección frente a ataques de diccionario offline introdujo WPA3-Personal?",
+    "options": [
+      "WEP con RC4",
+      "TKIP con clave compartida estática",
+      "SAE (Simultaneous Authentication of Equals / Dragonfly)",
+      "PAP en texto claro"
+    ],
+    "correctIndex": 2,
+    "hint": "Reemplaza el handshake vulnerable de 4 vías basado en PSK de WPA2.",
+    "explanation": "WPA3 reemplaza el intercambio PSK tradicional por SAE (Simultaneous Authentication of Equals), aportando Forward Secrecy y resistencia contra ataques offline.",
+    "xp": 25
+  },
+  {
+    "id": "ex-w5-topo-1",
+    "worldId": 5,
+    "type": "topology-id",
+    "prompt": "Observa esta arquitectura inalámbrica empresarial donde un AP ligero (LAP) crea dos túneles UDP (Control 5246 y Datos 5247) hacia un controlador centralizado. ¿Qué protocolo se está mostrando?",
+    "diagram": "wlan-capwap",
+    "options": [
+      "Túnel GRE sobre IPSec",
+      "Arquitectura Split-MAC con CAPWAP y WLC",
+      "Puente inalámbrico ad-hoc IBSS",
+      "Enlace Punto a Punto PPP"
+    ],
+    "correctIndex": 1,
+    "hint": "Divide funciones en tiempo real en el AP y funciones de gestión/autenticación en el WLC.",
+    "explanation": "CAPWAP (UDP 5246 control, UDP 5247 datos) conecta APs ligeros (LAP) al Wireless LAN Controller (WLC) en arquitectura Split-MAC.",
+    "xp": 25
+  },
+  {
+    "id": "ex-w5-drag-1",
+    "worldId": 5,
+    "type": "drag-drop",
+    "prompt": "Asocia cada modo de operación de un Cisco Lightweight AP (LAP) con su función.",
+    "buckets": [
+      { "id": "client", "label": "Sirve clientes Wi-Fi" },
+      { "id": "special", "label": "Monitoreo / Seguridad / Captura" }
+    ],
+    "items": [
+      { "id": "w1", "label": "Local Mode (estándar)", "correctBucket": "client" },
+      { "id": "w2", "label": "FlexConnect (sucursal remota)", "correctBucket": "client" },
+      { "id": "w3", "label": "Monitor Mode (IDS / Rogue AP)", "correctBucket": "special" },
+      { "id": "w4", "label": "Sniffer Mode (captura paquetes)", "correctBucket": "special" }
+    ],
+    "hint": "Local y FlexConnect atienden usuarios; Monitor y Sniffer dedican sus radios a inspección.",
+    "explanation": "Local y FlexConnect prestan servicio WLAN a clientes, mientras Monitor busca APs intrusos (Rogue APs) y Sniffer envía capturas RF a un analizador.",
+    "xp": 30
+  },
+  {
+    "id": "ex-w5-match-1",
+    "worldId": 5,
+    "type": "matching",
+    "prompt": "Empareja cada banda o estándar Wi-Fi con su característica clave.",
+    "pairs": [
+      { "left": "2.4 GHz", "right": "Mayor alcance, solo 3 canales no solapados" },
+      { "left": "5 GHz", "right": "Menos interferencia, más canales, menor alcance" },
+      { "left": "6 GHz (Wi-Fi 6E / 7)", "right": "Espectro ultra amplio de baja congestión" },
+      { "left": "802.1X / EAP", "right": "Autenticación empresarial con servidor RADIUS" }
+    ],
+    "hint": "A mayor frecuencia, mayor capacidad y canales disponibles, pero menor penetración en paredes.",
+    "explanation": "Las bandas 2.4, 5 y 6 GHz equilibran alcance frente a velocidad, mientras 802.1X/RADIUS autentica cada usuario empresarial individualmente.",
+    "xp": 30
+  },
+  {
+    "id": "ex-w5-lab-1",
+    "worldId": 5,
+    "type": "cli-lab",
+    "prompt": "Laboratorio CLI: En el switch SW-WLAN, descubre los Access Points conectados usando CDP y revisa Spanning-Tree.",
+    "labId": "lab-w5-ospf-cdp",
+    "hint": "Ejecuta show cdp neighbors y luego show spanning-tree.",
+    "explanation": "CDP permite confirmar rápidamente en qué puerto del switch está conectado cada Access Point y su plataforma de hardware.",
+    "xp": 40
+  },
+
+  {
+    "id": "ex-w6-order-1",
+    "worldId": 6,
+    "type": "ordering",
+    "prompt": "Ordena los 4 mensajes del proceso DHCP (DORA) cuando un cliente obtiene su dirección IPv4.",
+    "steps": [
+      "DHCP Discover (Broadcast del cliente buscando servidor)",
+      "DHCP Offer (Servidor ofrece una IP disponible)",
+      "DHCP Request (Cliente solicita formalmente la IP ofrecida)",
+      "DHCP Acknowledge (Servidor confirma concesión y parámetros)"
+    ],
+    "hint": "Recuerda el acrónimo clásico: D-O-R-A.",
+    "explanation": "El cliente envía Discover, el servidor responde Offer, el cliente confirma con Request y el servidor cierra el préstamo con Acknowledge (ACK).",
+    "xp": 25
+  },
+  {
+    "id": "ex-w6-mc-1",
+    "worldId": 6,
+    "type": "multiple-choice",
+    "prompt": "¿Qué nivel de severidad de Syslog corresponde a una condición crítica más grave: Nivel 1 (Alert) o Nivel 6 (Informational)?",
+    "options": [
+      "Nivel 6 es más grave porque el número es mayor",
+      "Nivel 1 (Alert) es más grave porque en Syslog 0 es Emergencia y 7 es Debug",
+      "Ambos tienen igual prioridad",
+      "Syslog solo utiliza niveles del 1 al 4"
+    ],
+    "correctIndex": 1,
+    "hint": "En Syslog, menor número = mayor gravedad (0 Emergency ... 7 Debugging).",
+    "explanation": "Syslog clasifica eventos de 0 (Emergency, más grave) a 7 (Debugging, menos grave). Un nivel 1 (Alert) exige acción inmediata.",
+    "xp": 20
+  },
+  {
+    "id": "ex-w6-fill-1",
+    "worldId": 6,
+    "type": "fill-command",
+    "prompt": "El servidor DHCP (10.50.0.10) está en otra subred. Completa el comando en la interfaz del router de la LAN para reenviar las solicitudes DHCP broadcast como unicast.",
+    "cliPrompt": "R1(config-if)#",
+    "template": "ip ___ 10.50.0.10",
+    "acceptedAnswers": ["helper-address"],
+    "wordBank": ["helper-address", "dhcp-relay", "nat-inside", "default-gateway"],
+    "hint": "Los routers bloquean broadcasts por defecto; este comando actúa como agente DHCP Relay.",
+    "explanation": "'ip helper-address <IP-servidor>' convierte los broadcasts DHCP Discover entrantes en paquetes unicast dirigidos al servidor DHCP remoto.",
+    "xp": 25
+  },
+  {
+    "id": "ex-w6-spot-1",
+    "worldId": 6,
+    "type": "spot-error",
+    "prompt": "Se configuró PAT (NAT Overload) para que la LAN salga a Internet usando la IP pública de Gi0/1, pero solo el primer usuario logra navegar. Toca la línea incompleta.",
+    "deviceLabel": "R-NAT (config)",
+    "configLines": [
+      "access-list 1 permit 192.168.10.0 0.0.0.255",
+      "interface GigabitEthernet0/0",
+      " ip nat inside",
+      "interface GigabitEthernet0/1",
+      " ip nat outside",
+      "ip nat inside source list 1 interface GigabitEthernet0/1"
+    ],
+    "errorLineIndex": 5,
+    "correctedLine": "ip nat inside source list 1 interface GigabitEthernet0/1 overload",
+    "hint": "Sin una palabra clave al final, el router no traduce puertos TCP/UDP para compartir la IP pública.",
+    "explanation": "Falta la palabra clave 'overload' al final del comando 'ip nat inside source...' para habilitar PAT (traducción muchos-a-uno mediante puertos).",
+    "xp": 30
+  },
+  {
+    "id": "ex-w6-match-1",
+    "worldId": 6,
+    "type": "matching",
+    "prompt": "Empareja cada servicio IP esencial con su puerto estándar.",
+    "pairs": [
+      { "left": "DNS (consultas estándar)", "right": "UDP 53" },
+      { "left": "DHCP (Servidor / Cliente)", "right": "UDP 67 / 68" },
+      { "left": "NTP (sincronización de reloj)", "right": "UDP 123" },
+      { "left": "Syslog (logs centralizados)", "right": "UDP 514" }
+    ],
+    "hint": "Todos estos servicios de infraestructura base operan principalmente sobre UDP.",
+    "explanation": "Memorizar los puertos de infraestructura (DNS 53, DHCP 67/68, NTP 123, Syslog 514, SNMP 161/162) es clave para ACLs y diagnóstico CCNA.",
+    "xp": 30
+  },
+  {
+    "id": "ex-w6-drag-1",
+    "worldId": 6,
+    "type": "drag-drop",
+    "prompt": "Clasifica las técnicas de QoS y gestión SNMP en la categoría correcta.",
+    "buckets": [
+      { "id": "qos", "label": "Calidad de Servicio (QoS)" },
+      { "id": "snmp", "label": "Gestión SNMP v2c / v3" }
+    ],
+    "items": [
+      { "id": "q1", "label": "Marcado DSCP (EF para voz)", "correctBucket": "qos" },
+      { "id": "q2", "label": "Colas de prioridad LLQ / Shaping", "correctBucket": "qos" },
+      { "id": "q3", "label": "MIB y OIDs de monitoreo", "correctBucket": "snmp" },
+      { "id": "q4", "label": "Autenticación y cifrado authPriv (v3)", "correctBucket": "snmp" }
+    ],
+    "hint": "QoS prioriza tráfico sensible a latencia (VoIP); SNMP consulta variables MIB y envía Traps.",
+    "explanation": "QoS clasifica, marca (DSCP/CoS) y prioriza colas ante congestión; SNMPv3 añade autenticación y cifrado seguro sobre el monitoreo MIB.",
+    "xp": 30
+  },
+
+  {
+    "id": "ex-w7-mc-1",
+    "worldId": 7,
+    "type": "multiple-choice",
+    "prompt": "¿Cuál es la principal diferencia entre TACACS+ y RADIUS en arquitectura AAA?",
+    "options": [
+      "RADIUS cifra todo el paquete y usa TCP 49",
+      "TACACS+ cifra todo el cuerpo del paquete, usa TCP 49 y separa Autenticación, Autorización y Contabilidad",
+      "TACACS+ solo funciona en redes Wi-Fi",
+      "RADIUS prohíbe el uso de contraseñas"
+    ],
+    "correctIndex": 1,
+    "hint": "TACACS+ es ideal para administración de dispositivos Cisco (autorización por comando).",
+    "explanation": "TACACS+ usa TCP 49, cifra todo el cuerpo del paquete y separa A-A-A (permitiendo autorizar comandos IOS individuales), mientras RADIUS usa UDP y combina autenticación+autorización.",
+    "xp": 25
+  },
+  {
+    "id": "ex-w7-spot-1",
+    "worldId": 7,
+    "type": "spot-error",
+    "prompt": "Se desea endurecer el acceso remoto al router permitiendo únicamente SSH y bloqueando Telnet. Toca la línea insegura.",
+    "deviceLabel": "R-EDGE (config-line)",
+    "configLines": [
+      "line vty 0 4",
+      " login local",
+      " transport input telnet ssh",
+      " exec-timeout 5 0"
+    ],
+    "errorLineIndex": 2,
+    "correctedLine": " transport input ssh",
+    "hint": "Permitir Telnet expone credenciales en texto plano en la red.",
+    "explanation": "'transport input telnet ssh' deja abierto Telnet en texto claro. Debe cambiarse estrictamente a 'transport input ssh'.",
+    "xp": 25
+  },
+  {
+    "id": "ex-w7-fill-1",
+    "worldId": 7,
+    "type": "fill-command",
+    "prompt": "Completa la ACL extendida para bloquear tráfico HTTPS (TCP 443) desde la red 192.168.20.0/24 hacia cualquier destino.",
+    "cliPrompt": "R1(config-ext-nacl)#",
+    "template": "deny tcp 192.168.20.0 0.0.0.255 any ___ 443",
+    "acceptedAnswers": ["eq"],
+    "wordBank": ["eq", "gt", "host", "range"],
+    "hint": "El operador para coincidir con un número de puerto exacto en Cisco IOS es 'equal'.",
+    "explanation": "Las ACLs extendidas filtran por protocolo, IP origen/destino y puertos usando operadores como 'eq' (equal), 'gt', 'lt' o 'range'.",
+    "xp": 25
+  },
+  {
+    "id": "ex-w7-drag-1",
+    "worldId": 7,
+    "type": "drag-drop",
+    "prompt": "Relaciona cada defensa de Capa 2 con el tipo de ataque que mitiga.",
+    "buckets": [
+      { "id": "l2-dhcp", "label": "DHCP Snooping & DAI" },
+      { "id": "l2-port", "label": "Port Security" }
+    ],
+    "items": [
+      { "id": "s1", "label": "Bloquea servidores DHCP falsos (Rogue DHCP)", "correctBucket": "l2-dhcp" },
+      { "id": "s2", "label": "Detiene ataques ARP Spoofing / MITM", "correctBucket": "l2-dhcp" },
+      { "id": "s3", "label": "Limita máximo de direcciones MAC por puerto", "correctBucket": "l2-port" },
+      { "id": "s4", "label": "Previene inundación de tabla CAM (MAC Flooding)", "correctBucket": "l2-port" }
+    ],
+    "hint": "DAI (Dynamic ARP Inspection) depende de la tabla de enlaces construida por DHCP Snooping.",
+    "explanation": "Port Security frena MAC Flooding limitando MACs por interfaz; DHCP Snooping bloquea DHCP falsos y alimenta a DAI contra ARP Spoofing.",
+    "xp": 30
+  },
+  {
+    "id": "ex-w7-order-1",
+    "worldId": 7,
+    "type": "ordering",
+    "prompt": "Ordena los pasos obligatorios para habilitar acceso SSHv2 en un router Cisco IOS desde cero.",
+    "steps": [
+      "Configurar hostname y nombre de dominio IP (ip domain-name)",
+      "Generar par de claves RSA (crypto key generate rsa modulus 2048)",
+      "Crear usuario local con privilegios y secreto (username admin secret ...)",
+      "Habilitar versión 2 (ip ssh version 2)",
+      "Aplicar login local y transport input ssh en line vty 0 4"
+    ],
+    "hint": "Cisco IOS no te dejará generar claves RSA si antes no defines un hostname y un ip domain-name.",
+    "explanation": "El hostname y dominio son prerrequisitos para generar las claves RSA; después se crean usuarios y se restringen las líneas VTY a SSH.",
+    "xp": 35
+  },
+  {
+    "id": "ex-w7-lab-1",
+    "worldId": 7,
+    "type": "cli-lab",
+    "prompt": "Laboratorio CLI: Audita la configuración activa de R-SEC, valida los vecinos OSPF y comprueba conectividad hacia el servidor AAA 10.99.0.1.",
+    "labId": "lab-w7-security",
+    "hint": "Usa show running-config, show ip ospf neighbor y ping 10.99.0.1.",
+    "explanation": "Auditar el running-config y verificar la conectividad hacia tu servidor AAA son tareas esenciales antes de aplicar políticas de seguridad estrictas.",
+    "xp": 45
+  },
+
+  {
+    "id": "ex-w8-mc-1",
+    "worldId": 8,
+    "type": "multiple-choice",
+    "prompt": "Dos routers participan en el grupo HSRP 10. R1 tiene prioridad 120 y R2 tiene prioridad 100 (defecto). Si R1 falla y luego vuelve a encenderse, ¿qué comando necesita R1 para recuperar automáticamente el rol Activo?",
+    "options": [
+      "standby 10 timers 1 3",
+      "standby 10 preempt",
+      "standby 10 track",
+      "ip helper-address"
+    ],
+    "correctIndex": 1,
+    "hint": "Sin este comando, HSRP mantiene al router actual como Activo aunque llegue otro con mayor prioridad.",
+    "explanation": "'standby <grupo> preempt' permite que un router con mayor prioridad tome de vuelta el rol Active al recuperarse de una caída.",
+    "xp": 25
+  },
+  {
+    "id": "ex-w8-topo-1",
+    "worldId": 8,
+    "type": "topology-id",
+    "prompt": "Los PCs apuntan a una puerta de enlace virtual (192.168.1.254) compartida por dos routers físicos: uno Activo y otro en Standby listos para conmutar ante fallos. ¿Qué tecnología representa?",
+    "diagram": "hsrp-redundancy",
+    "options": [
+      "Spanning Tree Protocol (STP)",
+      "FHRP — HSRP (Hot Standby Router Protocol)",
+      "DHCP Snooping",
+      "NAT Estático"
+    ],
+    "correctIndex": 1,
+    "hint": "Proporciona redundancia de primer salto (First Hop Redundancy Protocol).",
+    "explanation": "HSRP crea una IP y MAC virtual compartida entre routers; si el Active cae, el Standby asume la gateway sin reconfigurar ningún host.",
+    "xp": 25
+  },
+  {
+    "id": "ex-w8-fill-1",
+    "worldId": 8,
+    "type": "fill-command",
+    "prompt": "Completa el comando en la interfaz del router para definir la IP virtual 192.168.1.254 en el grupo HSRP 1.",
+    "cliPrompt": "R1(config-if)#",
+    "template": "standby 1 ___ 192.168.1.254",
+    "acceptedAnswers": ["ip"],
+    "wordBank": ["ip", "virtual", "priority", "preempt"],
+    "hint": "Es el comando mínimo necesario para activar HSRP en una interfaz.",
+    "explanation": "'standby <grupo> ip <ip-virtual>' habilita HSRP y establece la dirección de puerta de enlace virtual del segmento.",
+    "xp": 20
+  },
+  {
+    "id": "ex-w8-spot-1",
+    "worldId": 8,
+    "type": "spot-error",
+    "prompt": "R1 y R2 deben compartir la puerta de enlace virtual HSRP 10.10.1.1 en el grupo 10, pero ambos afirman ser Active por separado. Encuentra la línea incorrecta en R2.",
+    "deviceLabel": "R2 (config-if)",
+    "configLines": [
+      "interface GigabitEthernet0/0",
+      " ip address 10.10.1.3 255.255.255.0",
+      " standby version 2",
+      " standby 20 ip 10.10.1.1",
+      " standby 10 priority 90"
+    ],
+    "errorLineIndex": 3,
+    "correctedLine": " standby 10 ip 10.10.1.1",
+    "hint": "Revisa si el número de grupo HSRP coincide con el grupo 10.",
+    "explanation": "Se configuró la IP virtual en el grupo 20 en lugar del grupo 10, provocando que R1 y R2 formen grupos HSRP independientes.",
+    "xp": 30
+  },
+  {
+    "id": "ex-w8-match-1",
+    "worldId": 8,
+    "type": "matching",
+    "prompt": "Empareja cada tecnología WAN o de acceso remoto con su función principal.",
+    "pairs": [
+      { "left": "VPN Site-to-Site IPsec", "right": "Túnel cifrado seguro entre sedes sobre Internet" },
+      { "left": "MPLS / Enlace dedicado", "right": "Conectividad WAN privada con SLA garantizado" },
+      { "left": "HSRP Active / Standby", "right": "Puerta de enlace virtual redundante en la LAN" },
+      { "left": "Direct Connect / ExpressRoute", "right": "Enlace privado dedicado hacia infraestructura Cloud" }
+    ],
+    "hint": "IPsec protege datos sobre redes públicas; MPLS y conexiones dedicadas ofrecen SLA privado.",
+    "explanation": "Las redes empresariales combinan HSRP local con VPN IPsec, WAN privada o enlaces dedicados a la nube para continuidad total.",
+    "xp": 30
+  },
+
+  {
+    "id": "ex-w9-mc-1",
+    "worldId": 9,
+    "type": "multiple-choice",
+    "prompt": "¿Cuál es el objetivo principal de la arquitectura SDN (Software-Defined Networking)?",
+    "options": [
+      "Eliminar las direcciones IP de todos los switches",
+      "Separar el plano de control del plano de datos y centralizar la inteligencia en un controlador",
+      "Reemplazar Ethernet por cables seriales",
+      "Obligar a configurar cada dispositivo únicamente por cable de consola"
+    ],
+    "correctIndex": 1,
+    "hint": "Los dispositivos reenvían paquetes (plano de datos) mientras un cerebro central decide las políticas (plano de control).",
+    "explanation": "SDN desacopla el plano de control del plano de datos, permitiendo automatización centralizada y programable (como Cisco Catalyst Center).",
+    "xp": 20
+  },
+  {
+    "id": "ex-w9-topo-1",
+    "worldId": 9,
+    "type": "topology-id",
+    "prompt": "Observa la arquitectura con aplicaciones conectándose por APIs Northbound (REST) a un Controlador Central, que a su vez programa los switches mediante APIs Southbound. ¿Qué modelo es?",
+    "diagram": "sdn-planes",
+    "options": [
+      "Red tradicional distribuida por CLI",
+      "Arquitectura SDN con Controlador (ej. Catalyst Center)",
+      "Topología SOHO básica",
+      "Anillo Spanning-Tree clásico"
+    ],
+    "correctIndex": 1,
+    "hint": "Northbound apunta hacia aplicaciones/automatización; Southbound apunta hacia los dispositivos de red.",
+    "explanation": "En SDN el controlador expone APIs Northbound (REST/JSON) a scripts o dashboards y usa APIs Southbound (NETCONF/OpenFlow/CLI) hacia la infraestructura.",
+    "xp": 25
+  },
+  {
+    "id": "ex-w9-match-1",
+    "worldId": 9,
+    "type": "matching",
+    "prompt": "Empareja cada verbo HTTP de una API REST con su operación CRUD equivalente.",
+    "pairs": [
+      { "left": "POST", "right": "Create (Crear un nuevo recurso)" },
+      { "left": "GET", "right": "Read (Consultar / leer datos)" },
+      { "left": "PUT / PATCH", "right": "Update (Reemplazar o actualizar)" },
+      { "left": "DELETE", "right": "Delete (Eliminar un recurso)" }
+    ],
+    "hint": "GET solo lee información; POST crea y PUT/PATCH modifican.",
+    "explanation": "Las APIs REST modernas de redes (como Cisco Catalyst Center) mapean CRUD directamente sobre los métodos HTTP estándar.",
+    "xp": 25
+  },
+  {
+    "id": "ex-w9-drag-1",
+    "worldId": 9,
+    "type": "drag-drop",
+    "prompt": "Clasifica las características de herramientas de automatización según correspondan a Ansible o a Puppet/Chef.",
+    "buckets": [
+      { "id": "ansible", "label": "Ansible (Sin agente / Push)" },
+      { "id": "puppet-chef", "label": "Puppet / Chef (Con agente / Pull)" }
+    ],
+    "items": [
+      { "id": "a1", "label": "Usa Playbooks en YAML sobre SSH", "correctBucket": "ansible" },
+      { "id": "a2", "label": "No requiere instalar agente en routers/switches", "correctBucket": "ansible" },
+      { "id": "a3", "label": "Modelo Pull periódico con Manifests o Recipes", "correctBucket": "puppet-chef" },
+      { "id": "a4", "label": "Basado en lenguaje Ruby / DSL y arquitectura agente-maestro", "correctBucket": "puppet-chef" }
+    ],
+    "hint": "Ansible es el favorito para dispositivos de red Cisco porque funciona sin agente mediante SSH.",
+    "explanation": "Ansible es agentless (modelo Push, YAML, SSH/NETCONF), mientras Puppet y Chef tradicionalmente usan agentes (modelo Pull, Ruby).",
+    "xp": 30
+  },
+  {
+    "id": "ex-w9-order-1",
+    "worldId": 9,
+    "type": "ordering",
+    "prompt": "Ordena el flujo típico de una petición API REST autenticada hacia Cisco Catalyst Center.",
+    "steps": [
+      "El script solicita un token de autenticación mediante POST",
+      "El controlador valida credenciales y devuelve un Token JSON",
+      "El script envía GET /dna/intent/api/v1/network-device con el Token en header",
+      "Catalyst Center responde HTTP 200 OK con el inventario en formato JSON"
+    ],
+    "hint": "Primero te autenticas para obtener un token, luego haces la petición GET y recibes JSON.",
+    "explanation": "Las APIs REST empresariales intercambian primero credenciales por un token temporal que luego se incluye en los encabezados HTTP de cada consulta.",
+    "xp": 30
+  }
+]

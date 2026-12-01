@@ -1,0 +1,1466 @@
+[
+  {
+    "id": 1,
+    "code": "N1",
+    "title": "Fundamentos y Modelos de Red",
+    "subtitle": "Hardware esencial, topologías modernas, medios físicos y modelos OSI/TCP-IP.",
+    "examDomain": "Network Fundamentals · 20%",
+    "accent": "blue",
+    "icon": "router",
+    "topics": [
+      "Routers, Switches L2/L3, NGFW, AP y WLC",
+      "Topologías: Estrella, Malla, Spine-Leaf y SOHO",
+      "Fibra monomodo/multimodo, UTP/STP y duplex mismatch",
+      "Modelos OSI y TCP/IP, encapsulamiento y PDUs"
+    ],
+    "lessons": [
+      {
+        "id": "w1-l1",
+        "worldId": 1,
+        "order": 1,
+        "title": "Componentes Clave de Red",
+        "subtitle": "Routers, Switches L2/L3, NGFW, AP y WLC + Reto CLI",
+        "durationMin": 4,
+        "xpReward": 60,
+        "coinReward": 20,
+        "theory": [
+          {
+            "title": "Arquitectura de una red empresarial",
+            "summary": "Cada dispositivo cumple un rol distinto en la entrega de paquetes: los switches conectan hosts locales, los routers unen redes distintas y el NGFW inspecciona el tráfico hasta Capa 7.",
+            "keyPoints": [
+              "Switch L2 reenvía tramas usando direcciones MAC; Switch L3 además enruta entre VLANs.",
+              "Router conecta redes diferentes tomando decisiones por dirección IP.",
+              "NGFW aplica inspección profunda de aplicaciones (L7), IPS y filtrado stateful.",
+              "AP (Access Point) da acceso Wi-Fi y el WLC los centraliza con CAPWAP."
+            ],
+            "diagram": "network-components"
+          },
+          {
+            "title": "Primer vistazo a Cisco IOS",
+            "summary": "En routers y switches Cisco usarás la CLI en modo Usuario (>), Privilegiado (#) y Configuración Global ((config)#) para inspeccionar enlaces.",
+            "keyPoints": [
+              "enable sube de modo Usuario (>) a modo EXEC Privilegiado (#).",
+              "show ip interface brief muestra rápidamente IP y estado L1/L2.",
+              "ping valida conectividad extremo a extremo con ICMP."
+            ],
+            "commandSnippet": "R1> enable\nR1# show ip interface brief\nR1# ping 10.0.0.10"
+          }
+        ],
+        "exerciseIds": ["ex-w1-mc-1", "ex-w1-fill-1", "ex-w1-lab-1"]
+      },
+      {
+        "id": "w1-l2",
+        "worldId": 1,
+        "order": 2,
+        "title": "Topologías de Red Modernas",
+        "subtitle": "Estrella, Malla completa/parcial, Spine-Leaf y SOHO",
+        "durationMin": 4,
+        "xpReward": 50,
+        "coinReward": 15,
+        "theory": [
+          {
+            "title": "Cómo se conectan las redes actuales",
+            "summary": "La topología define redundancia, latencia y escalabilidad. En centros de datos domina Spine-Leaf, mientras en oficinas pequeñas se usa SOHO.",
+            "keyPoints": [
+              "Estrella: todos los hosts convergen en un switch central.",
+              "Full Mesh: máxima redundancia con n(n-1)/2 enlaces; Partial Mesh equilibra costo.",
+              "Spine-Leaf: cada Leaf se conecta a todos los Spine para tráfico Este-Oeste uniforme."
+            ],
+            "diagram": "spine-leaf"
+          }
+        ],
+        "exerciseIds": ["ex-w1-topo-1", "ex-w1-topo-2"]
+      },
+      {
+        "id": "w1-l3",
+        "worldId": 1,
+        "order": 3,
+        "title": "Medios Físicos: Fibra y Cobre",
+        "subtitle": "Monomodo vs. multimodo, UTP/STP y distancias",
+        "durationMin": 4,
+        "xpReward": 50,
+        "coinReward": 15,
+        "theory": [
+          {
+            "title": "Cobre vs. Fibra Óptica",
+            "summary": "Elegir el medio adecuado evita atenuación e interferencias electromagnéticas (EMI).",
+            "keyPoints": [
+              "UTP/STP (cobre): conector RJ-45, soporte PoE, distancia máxima de 100 metros.",
+              "Fibra Multimodo (MMF): núcleo más ancho (~50/62.5 µm), LED/VCSEL, distancias de cientos de metros.",
+              "Fibra Monomodo (SMF): núcleo estrecho (~9 µm), láser, kilómetros de alcance e inmune a EMI."
+            ],
+            "diagram": "fiber-copper"
+          }
+        ],
+        "exerciseIds": ["ex-w1-mc-2", "ex-w1-drag-1"]
+      },
+      {
+        "id": "w1-l4",
+        "worldId": 1,
+        "order": 4,
+        "title": "Problemas de Interfaz y Dúplex",
+        "subtitle": "Colisiones, errores CRC/FCS y duplex mismatch",
+        "durationMin": 3,
+        "xpReward": 50,
+        "coinReward": 15,
+        "theory": [
+          {
+            "title": "Diagnóstico de Capa 1 y Capa 2",
+            "summary": "Un enlace 'up/up' aún puede rendir mal si hay un desajuste de velocidad o dúplex.",
+            "keyPoints": [
+              "Duplex mismatch (Half vs. Full) dispara colisiones tardías (late collisions) y errores FCS.",
+              "Errores CRC y runts suelen indicar cableado dañado o interferencia EMI.",
+              "Mantén ambos extremos en auto-negociación o configura exactamente igual ambos lados."
+            ],
+            "commandSnippet": "SW1# show interfaces GigabitEthernet0/12"
+          }
+        ],
+        "exerciseIds": ["ex-w1-spot-1", "ex-w1-fill-1"]
+      },
+      {
+        "id": "w1-l5",
+        "worldId": 1,
+        "order": 5,
+        "title": "Modelos OSI y TCP/IP",
+        "subtitle": "Capas, responsabilidades y PDUs",
+        "durationMin": 4,
+        "xpReward": 55,
+        "coinReward": 15,
+        "theory": [
+          {
+            "title": "De 7 capas OSI a 4/5 capas TCP/IP",
+            "summary": "El modelo OSI divide la comunicación en 7 capas para facilitar el diagnóstico; TCP/IP agrupa las 3 superiores en Aplicación.",
+            "keyPoints": [
+              "Capa 4 (Transporte): Segmento (TCP) / Datagrama (UDP) y puertos.",
+              "Capa 3 (Red): Paquete y direccionamiento lógico IP.",
+              "Capa 2 (Enlace): Trama (Frame) con direcciones MAC y verificación FCS.",
+              "Capa 1 (Física): Bits convertidos en señales eléctricas, luz o ondas RF."
+            ],
+            "diagram": "osi-encapsulation"
+          }
+        ],
+        "exerciseIds": ["ex-w1-match-1", "ex-w1-order-1"]
+      },
+      {
+        "id": "w1-l6",
+        "worldId": 1,
+        "order": 6,
+        "title": "Encapsulamiento en Acción",
+        "subtitle": "Recorrido completo de un paquete extremo a extremo",
+        "durationMin": 4,
+        "xpReward": 55,
+        "coinReward": 20,
+        "theory": [
+          {
+            "title": "Encapsular al enviar, desencapsular al recibir",
+            "summary": "Mientras la IP origen y destino permanecen fijas en toda la ruta (sin NAT), la dirección MAC cambia en cada salto de router.",
+            "keyPoints": [
+              "Emisor agrega encabezados desde Capa 7 hasta Capa 1.",
+              "Cada router desencapsula hasta L3, consulta su tabla y crea una nueva trama L2.",
+              "El receptor remueve encabezados desde Capa 1 hasta Capa 7."
+            ],
+            "diagram": "osi-encapsulation"
+          }
+        ],
+        "exerciseIds": ["ex-w1-order-1", "ex-w1-match-1", "ex-w1-mc-1"]
+      },
+      {
+        "id": "w1-quiz",
+        "worldId": 1,
+        "order": 7,
+        "title": "Quiz Final · Nivel 1",
+        "subtitle": "Demuestra tu dominio de Fundamentos y gana hasta 3 estrellas",
+        "durationMin": 5,
+        "xpReward": 100,
+        "coinReward": 40,
+        "isQuiz": true,
+        "theory": [],
+        "exerciseIds": ["ex-w1-mc-1", "ex-w1-topo-1", "ex-w1-drag-1", "ex-w1-spot-1", "ex-w1-match-1", "ex-w1-lab-1"]
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "code": "N2",
+    "title": "Direccionamiento IP",
+    "subtitle": "IPv4, RFC 1918, Subnetting, VLSM, sumarización e IPv6 con EUI-64 y SLAAC.",
+    "examDomain": "Network Fundamentals · IPv4 & IPv6",
+    "accent": "emerald",
+    "icon": "subnet",
+    "topics": [
+      "IPv4: clases, RFC 1918 y tráfico unicast/broadcast/multicast",
+      "Subnetting y VLSM: cálculo rápido en papel y sumarización",
+      "IPv6: acortamiento, Global Unicast, ULA, Link-Local",
+      "EUI-64 y autoconfiguración SLAAC"
+    ],
+    "lessons": [
+      {
+        "id": "w2-l1",
+        "worldId": 2,
+        "order": 1,
+        "title": "IPv4: Públicas, Privadas y Tráfico",
+        "subtitle": "RFC 1918, unicast, broadcast y multicast",
+        "durationMin": 4,
+        "xpReward": 55,
+        "coinReward": 15,
+        "theory": [
+          {
+            "title": "Rangos privados RFC 1918",
+            "summary": "Las direcciones privadas se usan dentro de redes LAN y no son enrutables directamente en Internet sin NAT.",
+            "keyPoints": [
+              "10.0.0.0/8 (10.0.0.0 – 10.255.255.255)",
+              "172.16.0.0/12 (172.16.0.0 – 172.31.255.255)",
+              "192.168.0.0/16 (192.168.0.0 – 192.168.255.255)",
+              "Tráfico: Unicast (1 a 1), Broadcast (1 a todos), Multicast (1 a grupo 224.0.0.0/4)."
+            ],
+            "diagram": "ipv4-subnet"
+          }
+        ],
+        "exerciseIds": ["ex-w2-mc-1", "ex-w2-drag-1"]
+      },
+      {
+        "id": "w2-l2",
+        "worldId": 2,
+        "order": 2,
+        "title": "Subnetting IPv4: Red y Broadcast",
+        "subtitle": "Método de tamaño de bloque (Magic Number)",
+        "durationMin": 5,
+        "xpReward": 65,
+        "coinReward": 20,
+        "theory": [
+          {
+            "title": "Domina el tamaño de bloque en segundos",
+            "summary": "Resta el octeto interesante de la máscara a 256 para hallar los saltos exactos de subred sin escribir 32 bits cada vez.",
+            "keyPoints": [
+              "/25 (.128) → saltos de 128 | /26 (.192) → saltos de 64",
+              "/27 (.224) → saltos de 32 | /28 (.240) → saltos de 16",
+              "El Broadcast es siempre 1 menos que la siguiente subred."
+            ],
+            "diagram": "ipv4-subnet"
+          }
+        ],
+        "exerciseIds": ["ex-w2-sub-1", "ex-w2-sub-2"]
+      },
+      {
+        "id": "w2-l3",
+        "worldId": 2,
+        "order": 3,
+        "title": "VLSM y Enlaces Punto a Punto",
+        "subtitle": "Máscaras de longitud variable y ahorro de IPs",
+        "durationMin": 5,
+        "xpReward": 65,
+        "coinReward": 20,
+        "theory": [
+          {
+            "title": "Asigna siempre de la subred más grande a la más pequeña",
+            "summary": "VLSM permite usar distintas máscaras dentro de la misma red principal para no desperdiciar direcciones.",
+            "keyPoints": [
+              "Formula de hosts útiles: 2^h - 2 (donde h = 32 - prefijo).",
+              "Para 50 hosts → necesitas h=6 (62 útiles) → /26.",
+              "Para enlaces WAN entre 2 routers → /30 (2 hosts útiles)."
+            ]
+          }
+        ],
+        "exerciseIds": ["ex-w2-sub-3", "ex-w2-sub-4"]
+      },
+      {
+        "id": "w2-l4",
+        "worldId": 2,
+        "order": 4,
+        "title": "Configuración IPv4 en IOS",
+        "subtitle": "Aplicando subredes reales en un router Cisco",
+        "durationMin": 5,
+        "xpReward": 70,
+        "coinReward": 25,
+        "theory": [
+          {
+            "title": "Interfaces L3 en Cisco IOS",
+            "summary": "En IOS, las máscaras se introducen en formato decimal punteado junto con la IP, seguido de 'no shutdown'.",
+            "keyPoints": [
+              "Ejemplo /26: ip address 172.16.10.1 255.255.255.192",
+              "Las interfaces de router inician en 'administratively down'.",
+              "Usa 'no shutdown' para encender el enlace."
+            ],
+            "commandSnippet": "Router(config)# interface GigabitEthernet0/0\nRouter(config-if)# ip address 172.16.10.1 255.255.255.192\nRouter(config-if)# no shutdown"
+          }
+        ],
+        "exerciseIds": ["ex-w2-lab-1", "ex-w2-sub-1"]
+      },
+      {
+        "id": "w2-l5",
+        "worldId": 2,
+        "order": 5,
+        "title": "IPv6: Estructura y Acortamiento",
+        "subtitle": "128 bits en hexadecimal y reglas de compresión",
+        "durationMin": 4,
+        "xpReward": 60,
+        "coinReward": 20,
+        "theory": [
+          {
+            "title": "Dos reglas de oro para acortar IPv6",
+            "summary": "IPv6 tiene 8 hextetos de 16 bits separados por dos puntos (:).",
+            "keyPoints": [
+              "Regla 1: Elimina ceros a la izquierda en cada bloque (0db8 → db8).",
+              "Regla 2: Reemplaza una sola cadena contigua de bloques de ceros por '::'.",
+              "Nunca uses '::' dos veces en la misma dirección."
+            ],
+            "diagram": "ipv6-structure"
+          }
+        ],
+        "exerciseIds": ["ex-w2-fill-1", "ex-w2-match-1"]
+      },
+      {
+        "id": "w2-l6",
+        "worldId": 2,
+        "order": 6,
+        "title": "Tipos IPv6, EUI-64 y SLAAC",
+        "subtitle": "Global Unicast, ULA, Link-Local y autoconfiguración",
+        "durationMin": 4,
+        "xpReward": 60,
+        "coinReward": 20,
+        "theory": [
+          {
+            "title": "Autoconfiguración sin estado (SLAAC)",
+            "summary": "Con SLAAC un host aprende el prefijo /64 desde el mensaje Router Advertisement (RA) y genera su propio Interface ID (aleatorio o EUI-64).",
+            "keyPoints": [
+              "EUI-64 parte la MAC de 48 bits, inserta FFFE en el medio e invierte el 7.º bit (U/L).",
+              "Link-Local (FE80::/10) existe en cada interfaz IPv6 para NDP y enrutamiento."
+            ],
+            "diagram": "ipv6-structure"
+          }
+        ],
+        "exerciseIds": ["ex-w2-match-1", "ex-w2-fill-1"]
+      },
+      {
+        "id": "w2-quiz",
+        "worldId": 2,
+        "order": 7,
+        "title": "Quiz Final · Nivel 2",
+        "subtitle": "Prueba de velocidad en Subnetting, VLSM e IPv6",
+        "durationMin": 6,
+        "xpReward": 110,
+        "coinReward": 45,
+        "isQuiz": true,
+        "theory": [],
+        "exerciseIds": ["ex-w2-mc-1", "ex-w2-sub-1", "ex-w2-sub-2", "ex-w2-sub-3", "ex-w2-match-1", "ex-w2-lab-1"]
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "code": "N3",
+    "title": "Conmutación Ethernet y VLANs",
+    "subtitle": "Tabla CAM, VLANs 802.1Q, CDP/LLDP, EtherChannel y Spanning Tree (STP/RSTP).",
+    "examDomain": "Network Access · 20%",
+    "accent": "violet",
+    "icon": "switch",
+    "topics": [
+      "Aprendizaje MAC, tabla CAM y reenvío de tramas",
+      "VLANs: Access vs. Trunk (802.1Q) y VLAN Nativa",
+      "CDP (Cisco) y LLDP (estándar abierto)",
+      "EtherChannel (LACP/PAgP) y STP/RSTP con PortFast/BPDU Guard"
+    ],
+    "lessons": [
+      {
+        "id": "w3-l1",
+        "worldId": 3,
+        "order": 1,
+        "title": "Cómo Piensa un Switch L2",
+        "subtitle": "Aprendizaje MAC, tabla CAM y Flooding",
+        "durationMin": 4,
+        "xpReward": 55,
+        "coinReward": 15,
+        "theory": [
+          {
+            "title": "Aprender por origen, reenviar por destino",
+            "summary": "Un switch mantiene una tabla CAM asociando cada dirección MAC con el puerto donde la escuchó.",
+            "keyPoints": [
+              "Si la MAC destino existe en la tabla → reenvío unicast exacto.",
+              "Si la MAC destino es desconocida o broadcast (FFFF.FFFF.FFFF) → flooding por todos los puertos de la misma VLAN excepto el de entrada."
+            ],
+            "diagram": "switch-cam"
+          }
+        ],
+        "exerciseIds": ["ex-w3-mc-1", "ex-w3-fill-1"]
+      },
+      {
+        "id": "w3-l2",
+        "worldId": 3,
+        "order": 2,
+        "title": "VLANs y Enlaces Trunk 802.1Q",
+        "subtitle": "Segmentación lógica y VLAN nativa",
+        "durationMin": 4,
+        "xpReward": 60,
+        "coinReward": 20,
+        "theory": [
+          {
+            "title": "Dominios de broadcast aislados",
+            "summary": "Cada VLAN es un dominio de broadcast separado. Los puertos Access llevan 1 VLAN; los Trunk 802.1Q etiquetan múltiples VLANs.",
+            "keyPoints": [
+              "802.1Q inserta un encabezado de 4 bytes con el ID de VLAN.",
+              "La VLAN Nativa viaja SIN etiqueta por el trunk y debe coincidir en ambos extremos."
+            ],
+            "diagram": "vlan-trunk"
+          }
+        ],
+        "exerciseIds": ["ex-w3-topo-1", "ex-w3-fill-1"]
+      },
+      {
+        "id": "w3-l3",
+        "worldId": 3,
+        "order": 3,
+        "title": "Práctica VLAN en Cisco IOS",
+        "subtitle": "Creación y verificación en consola de Switch",
+        "durationMin": 5,
+        "xpReward": 65,
+        "coinReward": 25,
+        "theory": [
+          {
+            "title": "Flujo de configuración de VLANs",
+            "summary": "Primero declaras la VLAN en modo global y le asignas un nombre claro; luego verificas con show vlan brief.",
+            "keyPoints": [
+              "vlan 20 / name VENTAS crea la VLAN en la base de datos vlan.dat.",
+              "show vlan brief confirma qué puertos pertenecen a cada VLAN."
+            ],
+            "commandSnippet": "SW1(config)# vlan 20\nSW1(config-vlan)# name VENTAS\nSW1# show vlan brief"
+          }
+        ],
+        "exerciseIds": ["ex-w3-lab-1", "ex-w3-mc-1"]
+      },
+      {
+        "id": "w3-l4",
+        "worldId": 3,
+        "order": 4,
+        "title": "CDP, LLDP y EtherChannel",
+        "subtitle": "Descubrimiento de vecinos y agregación LACP/PAgP",
+        "durationMin": 4,
+        "xpReward": 60,
+        "coinReward": 20,
+        "theory": [
+          {
+            "title": "Propietarios Cisco vs. Estándares IEEE",
+            "summary": "Conoce cuándo usar protocolos estándar abiertos en redes multivendedor.",
+            "keyPoints": [
+              "CDP (Cisco) vs. LLDP (802.1AB): descubren vecinos directamente conectados en L2.",
+              "PAgP (Cisco: desirable/auto) vs. LACP (802.3ad: active/passive) agrupan enlaces físicos en un Port-Channel lógico."
+            ]
+          }
+        ],
+        "exerciseIds": ["ex-w3-drag-1", "ex-w3-spot-1"]
+      },
+      {
+        "id": "w3-l5",
+        "worldId": 3,
+        "order": 5,
+        "title": "Spanning Tree (STP y RSTP)",
+        "subtitle": "Root Bridge, roles de puerto y convergencia rápida",
+        "durationMin": 4,
+        "xpReward": 60,
+        "coinReward": 20,
+        "theory": [
+          {
+            "title": "Redundancia sin tormentas de broadcast",
+            "summary": "STP/RSTP (802.1w) bloquea caminos redundantes de forma controlada para evitar bucles L2.",
+            "keyPoints": [
+              "Root Bridge: switch con menor Bridge ID (Prioridad defecto 32768 + MAC).",
+              "RSTP simplifica los estados a Discarding, Learning y Forwarding para converger en segundos."
+            ],
+            "diagram": "stp-root"
+          }
+        ],
+        "exerciseIds": ["ex-w3-order-1", "ex-w3-match-1"]
+      },
+      {
+        "id": "w3-l6",
+        "worldId": 3,
+        "order": 6,
+        "title": "PortFast y BPDU Guard",
+        "subtitle": "Protección de puertos de acceso frente a bucles",
+        "durationMin": 3,
+        "xpReward": 55,
+        "coinReward": 20,
+        "theory": [
+          {
+            "title": "Aceleración y blindaje de borde",
+            "summary": "Los puertos hacia PCs nunca deberían esperar 30 segundos para reenviar, pero tampoco deberían recibir BPDUs.",
+            "keyPoints": [
+              "PortFast lleva el puerto directamente a Forwarding.",
+              "BPDU Guard coloca el puerto en estado err-disabled si detecta una BPDU inesperada."
+            ],
+            "commandSnippet": "SW1(config-if)# spanning-tree portfast\nSW1(config-if)# spanning-tree bpduguard enable"
+          }
+        ],
+        "exerciseIds": ["ex-w3-match-1", "ex-w3-order-1"]
+      },
+      {
+        "id": "w3-quiz",
+        "worldId": 3,
+        "order": 7,
+        "title": "Quiz Final · Nivel 3",
+        "subtitle": "Domina Capa 2, VLANs, EtherChannel y RSTP",
+        "durationMin": 6,
+        "xpReward": 115,
+        "coinReward": 45,
+        "isQuiz": true,
+        "theory": [],
+        "exerciseIds": ["ex-w3-mc-1", "ex-w3-topo-1", "ex-w3-drag-1", "ex-w3-spot-1", "ex-w3-order-1", "ex-w3-lab-1"]
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "code": "N4",
+    "title": "Enrutamiento (Capa 3)",
+    "subtitle": "Inter-VLAN, tabla de enrutamiento, rutas estáticas/flotantes y OSPFv2 área única.",
+    "examDomain": "IP Connectivity · 25%",
+    "accent": "amber",
+    "icon": "route",
+    "topics": [
+      "Inter-VLAN: Router-on-a-Stick y switches multicapa (SVI)",
+      "Longest Prefix Match, Distancia Administrativa y Métrica",
+      "Rutas estáticas estándar, por defecto (0.0.0.0/0) y flotantes",
+      "OSPFv2 área única: vecindad, DR/BDR, costo y LSAs"
+    ],
+    "lessons": [
+      {
+        "id": "w4-l1",
+        "worldId": 4,
+        "order": 1,
+        "title": "Enrutamiento Inter-VLAN",
+        "subtitle": "Router-on-a-Stick (ROAS) y Switches Multicapa (SVI)",
+        "durationMin": 4,
+        "xpReward": 60,
+        "coinReward": 20,
+        "theory": [
+          {
+            "title": "Comunicar VLANs aisladas",
+            "summary": "Como cada VLAN es una subred diferente, se requiere un dispositivo de Capa 3 para enrutar entre ellas.",
+            "keyPoints": [
+              "ROAS usa subinterfaces (Gi0/0.10, Gi0/0.20) con 'encapsulation dot1Q <id>'.",
+              "Un Switch Multicapa L3 usa interfaces virtuales (interface vlan 10) con 'ip routing' activado a velocidad de cable."
+            ],
+            "diagram": "router-on-a-stick"
+          }
+        ],
+        "exerciseIds": ["ex-w4-topo-1", "ex-w4-mc-1"]
+      },
+      {
+        "id": "w4-l2",
+        "worldId": 4,
+        "order": 2,
+        "title": "Decisiones de la Tabla de Enrutamiento",
+        "subtitle": "Longest Prefix Match, AD y Métrica",
+        "durationMin": 4,
+        "xpReward": 60,
+        "coinReward": 20,
+        "theory": [
+          {
+            "title": "Jerarquía de selección de rutas",
+            "summary": "Cuando llegan múltiples coincidencias, el router sigue un orden estricto.",
+            "keyPoints": [
+              "1. Longest Prefix Match (prefijo más largo gana siempre).",
+              "2. Distancia Administrativa (AD) decide entre distintos protocolos para el MISMO prefijo.",
+              "3. Métrica decide la mejor ruta dentro del MISMO protocolo."
+            ]
+          }
+        ],
+        "exerciseIds": ["ex-w4-mc-1", "ex-w4-order-1"]
+      },
+      {
+        "id": "w4-l3",
+        "worldId": 4,
+        "order": 3,
+        "title": "Rutas Estáticas y Por Defecto",
+        "subtitle": "ip route y Gateway of Last Resort (0.0.0.0/0)",
+        "durationMin": 5,
+        "xpReward": 65,
+        "coinReward": 25,
+        "theory": [
+          {
+            "title": "Control manual y salida a Internet",
+            "summary": "Una ruta por defecto 0.0.0.0 0.0.0.0 atrapa cualquier destino que no tenga una coincidencia más específica.",
+            "keyPoints": [
+              "Sintaxis: ip route <red> <máscara> <siguiente-salto | interfaz>",
+              "Aparece marcada como S* en 'show ip route'."
+            ],
+            "commandSnippet": "R-EDGE(config)# ip route 0.0.0.0 0.0.0.0 203.0.113.2\nR-EDGE# show ip route"
+          }
+        ],
+        "exerciseIds": ["ex-w4-lab-1", "ex-w4-fill-1"]
+      },
+      {
+        "id": "w4-l4",
+        "worldId": 4,
+        "order": 4,
+        "title": "Rutas Estáticas Flotantes",
+        "subtitle": "Respaldo automático manipulando la AD",
+        "durationMin": 3,
+        "xpReward": 55,
+        "coinReward": 15,
+        "theory": [
+          {
+            "title": "Respaldo pasivo sin protocolo dinámico",
+            "summary": "Al asignar una AD mayor que la ruta primaria (ej. AD 5 o AD 120), la ruta flotante permanece oculta hasta que falla el enlace principal.",
+            "keyPoints": [
+              "Ruta primaria estática: AD 1 (por defecto).",
+              "Ruta flotante de respaldo: ip route <red> <máscara> <backup-hop> 5"
+            ]
+          }
+        ],
+        "exerciseIds": ["ex-w4-fill-1", "ex-w4-order-1"]
+      },
+      {
+        "id": "w4-l5",
+        "worldId": 4,
+        "order": 5,
+        "title": "OSPFv2: Vecindad y Área 0",
+        "subtitle": "Requisitos de adyacencia y Router ID",
+        "durationMin": 4,
+        "xpReward": 60,
+        "coinReward": 20,
+        "theory": [
+          {
+            "title": "Formación de adyacencias OSPF",
+            "summary": "OSPF es un protocolo de estado de enlace que intercambia paquetes Hello (224.0.0.5) para descubrir vecinos.",
+            "keyPoints": [
+              "Deben coincidir: Número de Área, Subred/Máscara, Hello/Dead Timers y Autenticación.",
+              "Router ID: manual > IP más alta de Loopback > IP más alta física activa."
+            ],
+            "diagram": "ospf-area"
+          }
+        ],
+        "exerciseIds": ["ex-w4-spot-1", "ex-w4-match-1"]
+      },
+      {
+        "id": "w4-l6",
+        "worldId": 4,
+        "order": 6,
+        "title": "OSPF: DR/BDR, Costo y LSAs",
+        "subtitle": "Optimización en segmentos Ethernet multiacceso",
+        "durationMin": 4,
+        "xpReward": 60,
+        "coinReward": 20,
+        "theory": [
+          {
+            "title": "Escalabilidad con DR/BDR y cálculo de Costo",
+            "summary": "En enlaces Ethernet compartidos se elige un Designated Router (DR) y Backup DR (BDR) por prioridad OSPF y Router ID.",
+            "keyPoints": [
+              "Costo = Ancho de banda de referencia (100 Mbps defecto) / BW de interfaz.",
+              "Usa 'auto-cost reference-bandwidth' para diferenciar enlaces de 1G y 10G."
+            ],
+            "diagram": "ospf-area"
+          }
+        ],
+        "exerciseIds": ["ex-w4-match-1", "ex-w4-spot-1"]
+      },
+      {
+        "id": "w4-quiz",
+        "worldId": 4,
+        "order": 7,
+        "title": "Quiz Final · Nivel 4",
+        "subtitle": "Supera el reto de Enrutamiento Estático y OSPF",
+        "durationMin": 6,
+        "xpReward": 120,
+        "coinReward": 50,
+        "isQuiz": true,
+        "theory": [],
+        "exerciseIds": ["ex-w4-mc-1", "ex-w4-topo-1", "ex-w4-order-1", "ex-w4-spot-1", "ex-w4-match-1", "ex-w4-lab-1"]
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "code": "N5",
+    "title": "Redes Inalámbricas (WLAN)",
+    "subtitle": "Fundamentos RF 2.4/5/6 GHz, APs ligeros, túneles CAPWAP, modos WLC y seguridad WPA3.",
+    "examDomain": "Network Access · Wireless",
+    "accent": "cyan",
+    "icon": "wifi",
+    "topics": [
+      "Bandas 2.4 / 5 / 6 GHz y canales no solapados",
+      "Estándares Wi-Fi (802.11ax / Wi-Fi 6/6E)",
+      "AP autónomos vs. ligeros, CAPWAP y modos WLC",
+      "Seguridad WPA2, WPA3 (SAE) y 802.1X empresarial"
+    ],
+    "lessons": [
+      {
+        "id": "w5-l1",
+        "worldId": 5,
+        "order": 1,
+        "title": "Fundamentos RF y Bandas Wi-Fi",
+        "subtitle": "2.4 GHz, 5 GHz y 6 GHz",
+        "durationMin": 4,
+        "xpReward": 55,
+        "coinReward": 15,
+        "theory": [
+          {
+            "title": "El espectro radioeléctrico inalámbrico",
+            "summary": "El diseño Wi-Fi equilibra cobertura física, capacidad y mitigación de interferencias.",
+            "keyPoints": [
+              "2.4 GHz: mayor alcance pero saturada; solo canales 1, 6 y 11 no se solapan.",
+              "5 GHz: más canales no solapados y menor interferencia.",
+              "6 GHz (Wi-Fi 6E/7): espectro limpio de gran ancho de banda."
+            ]
+          }
+        ],
+        "exerciseIds": ["ex-w5-mc-1", "ex-w5-match-1"]
+      },
+      {
+        "id": "w5-l2",
+        "worldId": 5,
+        "order": 2,
+        "title": "Arquitectura Split-MAC y CAPWAP",
+        "subtitle": "AP autónomos vs. ligeros (LAP) y WLC",
+        "durationMin": 4,
+        "xpReward": 60,
+        "coinReward": 20,
+        "theory": [
+          {
+            "title": "Gestión centralizada con WLC",
+            "summary": "En empresas, los AP ligeros delegan configuración, roaming y políticas a un Wireless LAN Controller mediante CAPWAP.",
+            "keyPoints": [
+              "Túnel de Control CAPWAP: UDP 5246 (cifrado DTLS obligatorio).",
+              "Túnel de Datos CAPWAP: UDP 5247 (tráfico de usuarios).",
+              "Split-MAC deja tareas RF en tiempo real en el AP y gestión en el WLC."
+            ],
+            "diagram": "wlan-capwap"
+          }
+        ],
+        "exerciseIds": ["ex-w5-topo-1", "ex-w5-match-1"]
+      },
+      {
+        "id": "w5-l3",
+        "worldId": 5,
+        "order": 3,
+        "title": "Modos de Operación de APs",
+        "subtitle": "Local, FlexConnect, Monitor y Sniffer",
+        "durationMin": 4,
+        "xpReward": 55,
+        "coinReward": 15,
+        "theory": [
+          {
+            "title": "Un AP para cada necesidad",
+            "summary": "Un Cisco LAP puede operar sirviendo usuarios o dedicarse por completo a seguridad y análisis espectral.",
+            "keyPoints": [
+              "Local: modo normal, todo el tráfico viaja por CAPWAP al WLC.",
+              "FlexConnect: permite conmutación local en sucursales si cae la WAN hacia el WLC.",
+              "Monitor / Sniffer: detectan Rogue APs o capturan tramas RF."
+            ]
+          }
+        ],
+        "exerciseIds": ["ex-w5-drag-1", "ex-w5-topo-1"]
+      },
+      {
+        "id": "w5-l4",
+        "worldId": 5,
+        "order": 4,
+        "title": "Seguridad Wi-Fi: WPA2 y WPA3",
+        "subtitle": "AES-CCMP, GCMP y SAE (Dragonfly)",
+        "durationMin": 4,
+        "xpReward": 60,
+        "coinReward": 20,
+        "theory": [
+          {
+            "title": "Evolución del cifrado inalámbrico",
+            "summary": "WPA3 corrige las debilidades históricas del handshake de 4 vías de WPA2-PSK.",
+            "keyPoints": [
+              "WPA2 usa AES-CCMP; WPA3 eleva a SAE (resistente a ataques de diccionario offline) y Forward Secrecy.",
+              "En modo Enterprise, 802.1X/EAP delega la autenticación individual a un servidor RADIUS."
+            ]
+          }
+        ],
+        "exerciseIds": ["ex-w5-mc-2", "ex-w5-match-1"]
+      },
+      {
+        "id": "w5-l5",
+        "worldId": 5,
+        "order": 5,
+        "title": "Infraestructura Cableada para WLAN",
+        "subtitle": "PoE, puertos Trunk y descubrimiento de APs",
+        "durationMin": 4,
+        "xpReward": 60,
+        "coinReward": 20,
+        "theory": [
+          {
+            "title": "Todo Wi-Fi descansa sobre switches",
+            "summary": "Los AP ligeros suelen conectarse a puertos Access de la VLAN de gestión (en Local Mode) recibiendo energía vía PoE/PoE+.",
+            "keyPoints": [
+              "Usa 'show cdp neighbors' en el switch para localizar puertos de AP.",
+              "FlexConnect requiere enlaces Trunk hacia el AP para conmutar VLANs localmente."
+            ]
+          }
+        ],
+        "exerciseIds": ["ex-w5-lab-1", "ex-w5-mc-1"]
+      },
+      {
+        "id": "w5-l6",
+        "worldId": 5,
+        "order": 6,
+        "title": "Repaso Integral WLAN",
+        "subtitle": "Canales, CAPWAP, Modos y Seguridad",
+        "durationMin": 4,
+        "xpReward": 60,
+        "coinReward": 20,
+        "theory": [
+          {
+            "title": "Checklist de examen WLAN",
+            "summary": "Repasa la relación entre frecuencias, arquitectura centralizada y cifrado moderno.",
+            "keyPoints": [
+              "2.4 GHz → canales 1, 6, 11.",
+              "CAPWAP → UDP 5246 (control) y 5247 (datos).",
+              "WPA3-Personal → SAE; Enterprise → 802.1X + RADIUS."
+            ]
+          }
+        ],
+        "exerciseIds": ["ex-w5-mc-2", "ex-w5-drag-1", "ex-w5-topo-1"]
+      },
+      {
+        "id": "w5-quiz",
+        "worldId": 5,
+        "order": 7,
+        "title": "Quiz Final · Nivel 5",
+        "subtitle": "Certifica tus conocimientos en Redes Inalámbricas",
+        "durationMin": 5,
+        "xpReward": 115,
+        "coinReward": 45,
+        "isQuiz": true,
+        "theory": [],
+        "exerciseIds": ["ex-w5-mc-1", "ex-w5-mc-2", "ex-w5-topo-1", "ex-w5-drag-1", "ex-w5-match-1", "ex-w5-lab-1"]
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "code": "N6",
+    "title": "Servicios IP Esenciales",
+    "subtitle": "DHCP, DNS, NAT/PAT, NTP, Syslog, SNMP v2c/v3 y Calidad de Servicio (QoS).",
+    "examDomain": "IP Services · 10%",
+    "accent": "rose",
+    "icon": "services",
+    "topics": [
+      "DHCP: DORA, servidor IOS y DHCP Relay (ip helper-address)",
+      "DNS y resolución de nombres",
+      "NAT Estático, Dinámico y PAT (Overload)",
+      "NTP, Syslog, SNMP v2c/v3 y QoS"
+    ],
+    "lessons": [
+      {
+        "id": "w6-l1",
+        "worldId": 6,
+        "order": 1,
+        "title": "DHCP: Proceso DORA y Relay",
+        "subtitle": "Asignación dinámica y ip helper-address",
+        "durationMin": 4,
+        "xpReward": 60,
+        "coinReward": 20,
+        "theory": [
+          {
+            "title": "Cómo un host consigue su IP automáticamente",
+            "summary": "DHCP automatiza IP, máscara, gateway y DNS mediante el intercambio de 4 mensajes (DORA).",
+            "keyPoints": [
+              "Discover (broadcast) → Offer → Request → Acknowledge.",
+              "Si el servidor DHCP está en otra red, configura 'ip helper-address <IP>' en la interfaz LAN del router."
+            ],
+            "diagram": "dhcp-dora"
+          }
+        ],
+        "exerciseIds": ["ex-w6-order-1", "ex-w6-fill-1"]
+      },
+      {
+        "id": "w6-l2",
+        "worldId": 6,
+        "order": 2,
+        "title": "DNS y Puertos de Infraestructura",
+        "subtitle": "Resolución de nombres y servicios UDP esenciales",
+        "durationMin": 3,
+        "xpReward": 55,
+        "coinReward": 15,
+        "theory": [
+          {
+            "title": "Traduciendo dominios a direcciones IP",
+            "summary": "DNS resuelve nombres legibles a registros A (IPv4) o AAAA (IPv6) usando UDP 53 (y TCP 53 para transferencias de zona).",
+            "keyPoints": [
+              "DNS: UDP/TCP 53 · DHCP: UDP 67/68",
+              "NTP: UDP 123 · Syslog: UDP 514"
+            ]
+          }
+        ],
+        "exerciseIds": ["ex-w6-match-1", "ex-w6-order-1"]
+      },
+      {
+        "id": "w6-l3",
+        "worldId": 6,
+        "order": 3,
+        "title": "NAT y PAT (Overload)",
+        "subtitle": "Traducción de direcciones privadas a públicas",
+        "durationMin": 4,
+        "xpReward": 60,
+        "coinReward": 20,
+        "theory": [
+          {
+            "title": "Estático, Dinámico y Sobrecarga (PAT)",
+            "summary": "NAT conserva direcciones IPv4 públicas traduciendo IPs privadas (Inside Local) a públicas (Inside Global).",
+            "keyPoints": [
+              "NAT Estático: mapeo fijo 1-a-1 (útil para publicar servidores).",
+              "PAT (Overload): miles de usuarios comparten 1 IP pública diferenciándose por puerto origen."
+            ],
+            "diagram": "nat-pat"
+          }
+        ],
+        "exerciseIds": ["ex-w6-spot-1", "ex-w6-fill-1"]
+      },
+      {
+        "id": "w6-l4",
+        "worldId": 6,
+        "order": 4,
+        "title": "NTP y Syslog Centralizado",
+        "subtitle": "Relojes sincronizados y niveles de severidad 0-7",
+        "durationMin": 4,
+        "xpReward": 55,
+        "coinReward": 15,
+        "theory": [
+          {
+            "title": "Sin reloj sincronizado no hay correlación de incidentes",
+            "summary": "NTP usa estratos (Stratum 0–15) para sincronizar relojes; Syslog centraliza eventos con severidad de 0 (Emergency) a 7 (Debugging).",
+            "keyPoints": [
+              "Stratum menor = fuente de tiempo más precisa.",
+              "Syslog 0=Emerg, 1=Alert, 2=Crit, 3=Err, 4=Warn, 5=Notice, 6=Info, 7=Debug."
+            ]
+          }
+        ],
+        "exerciseIds": ["ex-w6-mc-1", "ex-w6-match-1"]
+      },
+      {
+        "id": "w6-l5",
+        "worldId": 6,
+        "order": 5,
+        "title": "SNMP v2c/v3 y Fundamentos QoS",
+        "subtitle": "Monitoreo MIB, DSCP y gestión de colas",
+        "durationMin": 4,
+        "xpReward": 60,
+        "coinReward": 20,
+        "theory": [
+          {
+            "title": "Visibilidad con SNMP y prioridad con QoS",
+            "summary": "SNMPv3 protege el monitoreo con autenticación y cifrado; QoS garantiza que voz y video no sufran jitter ante congestión.",
+            "keyPoints": [
+              "QoS clasifica, marca (DSCP EF para voz) y prioriza tráfico en colas (LLQ).",
+              "Shaping almacena excesos en buffer; Policing descarta o remarca excesos."
+            ]
+          }
+        ],
+        "exerciseIds": ["ex-w6-drag-1", "ex-w6-mc-1"]
+      },
+      {
+        "id": "w6-l6",
+        "worldId": 6,
+        "order": 6,
+        "title": "Troubleshooting de Servicios IP",
+        "subtitle": "Detección de fallos en PAT, Relay y Syslog",
+        "durationMin": 4,
+        "xpReward": 60,
+        "coinReward": 20,
+        "theory": [
+          {
+            "title": "Errores clásicos en servicios de red",
+            "summary": "Olvidar 'overload' en PAT o 'ip helper-address' en la interfaz orientada a clientes son fallos muy frecuentes en examen.",
+            "keyPoints": [
+              "Verifica siempre 'ip nat inside' y 'ip nat outside' en las interfaces correctas.",
+              "Revisa ACLs que puedan bloquear UDP 67/68 o UDP 53."
+            ]
+          }
+        ],
+        "exerciseIds": ["ex-w6-spot-1", "ex-w6-drag-1"]
+      },
+      {
+        "id": "w6-quiz",
+        "worldId": 6,
+        "order": 7,
+        "title": "Quiz Final · Nivel 6",
+        "subtitle": "Domina DHCP, DNS, NAT/PAT, Syslog y QoS",
+        "durationMin": 5,
+        "xpReward": 115,
+        "coinReward": 45,
+        "isQuiz": true,
+        "theory": [],
+        "exerciseIds": ["ex-w6-order-1", "ex-w6-mc-1", "ex-w6-fill-1", "ex-w6-spot-1", "ex-w6-match-1", "ex-w6-drag-1"]
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "code": "N7",
+    "title": "Seguridad de Redes",
+    "subtitle": "Defensa en profundidad, SSH, AAA (RADIUS/TACACS+), ACLs y seguridad Capa 2.",
+    "examDomain": "Security Fundamentals · 15%",
+    "accent": "indigo",
+    "icon": "shield",
+    "topics": [
+      "Amenazas, vulnerabilidades, exploits y defensa en profundidad",
+      "Acceso seguro: SSH vs. Telnet y AAA (RADIUS/TACACS+)",
+      "ACLs estándar y extendidas (numeradas y nombradas)",
+      "Seguridad Capa 2: Port Security, DHCP Snooping y DAI"
+    ],
+    "lessons": [
+      {
+        "id": "w7-l1",
+        "worldId": 7,
+        "order": 1,
+        "title": "Amenazas y Defensa en Profundidad",
+        "subtitle": "Vulnerabilidades, exploits y control por capas",
+        "durationMin": 4,
+        "xpReward": 55,
+        "coinReward": 15,
+        "theory": [
+          {
+            "title": "Seguridad por múltiples capas",
+            "summary": "Ningún control aislado es infalible: la defensa en profundidad combina políticas, segmentación, cifrado, autenticación y monitoreo.",
+            "keyPoints": [
+              "Vulnerabilidad: debilidad técnica o humana; Exploit: herramienta que la aprovecha.",
+              "Principio de mínimo privilegio: otorga solo el acceso estrictamente necesario."
+            ]
+          }
+        ],
+        "exerciseIds": ["ex-w7-mc-1", "ex-w7-spot-1"]
+      },
+      {
+        "id": "w7-l2",
+        "worldId": 7,
+        "order": 2,
+        "title": "Hardening y SSHv2 en Cisco IOS",
+        "subtitle": "Abandona Telnet y cifra la administración",
+        "durationMin": 4,
+        "xpReward": 60,
+        "coinReward": 20,
+        "theory": [
+          {
+            "title": "Pasos obligatorios para SSHv2",
+            "summary": "Telnet viaja en texto plano y nunca debe usarse en producción. SSHv2 cifra la sesión con claves RSA.",
+            "keyPoints": [
+              "Define hostname + ip domain-name antes de generar claves RSA.",
+              "Restringe las líneas VTY con 'transport input ssh' y 'login local'."
+            ],
+            "commandSnippet": "R1(config)# ip domain-name netlab.local\nR1(config)# crypto key generate rsa modulus 2048\nR1(config-line)# transport input ssh"
+          }
+        ],
+        "exerciseIds": ["ex-w7-order-1", "ex-w7-spot-1"]
+      },
+      {
+        "id": "w7-l3",
+        "worldId": 7,
+        "order": 3,
+        "title": "AAA: TACACS+ vs. RADIUS",
+        "subtitle": "Autenticación, Autorización y Contabilidad",
+        "durationMin": 4,
+        "xpReward": 60,
+        "coinReward": 20,
+        "theory": [
+          {
+            "title": "Control centralizado de administradores y usuarios",
+            "summary": "AAA centraliza quién entra, qué comandos puede ejecutar y deja registro de auditoría.",
+            "keyPoints": [
+              "TACACS+ (TCP 49): cifra todo el paquete y separa A-A-A; ideal para gestión de dispositivos.",
+              "RADIUS (UDP 1812/1813): cifra solo la contraseña; estándar para acceso de red (Wi-Fi/VPN)."
+            ]
+          }
+        ],
+        "exerciseIds": ["ex-w7-mc-1", "ex-w7-order-1"]
+      },
+      {
+        "id": "w7-l4",
+        "worldId": 7,
+        "order": 4,
+        "title": "ACLs Estándar y Extendidas",
+        "subtitle": "Filtrado de paquetes, Wildcard Masks e Implicit Deny",
+        "durationMin": 4,
+        "xpReward": 65,
+        "coinReward": 20,
+        "theory": [
+          {
+            "title": "Dónde colocar cada ACL",
+            "summary": "Las ACLs se evalúan de arriba hacia abajo y terminan siempre con un 'deny any' implícito.",
+            "keyPoints": [
+              "ACL Estándar (1-99): filtra solo IP origen → colócala cerca del DESTINO.",
+              "ACL Extendida (100-199): filtra protocolo, IP origen/destino y puertos → cerca del ORIGEN."
+            ],
+            "diagram": "acl-filter"
+          }
+        ],
+        "exerciseIds": ["ex-w7-fill-1", "ex-w7-spot-1"]
+      },
+      {
+        "id": "w7-l5",
+        "worldId": 7,
+        "order": 5,
+        "title": "Seguridad de Capa 2",
+        "subtitle": "Port Security, DHCP Snooping y DAI",
+        "durationMin": 4,
+        "xpReward": 60,
+        "coinReward": 20,
+        "theory": [
+          {
+            "title": "Blindaje de switches de acceso",
+            "summary": "Los ataques internos de LAN explotan la confianza ciega de Ethernet y ARP.",
+            "keyPoints": [
+              "Port Security limita MACs aprendidas por puerto (modos protect, restrict, shutdown).",
+              "DHCP Snooping define puertos trusted (uplinks) vs untrusted (usuarios).",
+              "DAI valida paquetes ARP contra la tabla de enlaces de DHCP Snooping."
+            ]
+          }
+        ],
+        "exerciseIds": ["ex-w7-drag-1", "ex-w7-fill-1"]
+      },
+      {
+        "id": "w7-l6",
+        "worldId": 7,
+        "order": 6,
+        "title": "Auditoría de Seguridad en CLI",
+        "subtitle": "Verificación de running-config, OSPF y servidor AAA",
+        "durationMin": 5,
+        "xpReward": 70,
+        "coinReward": 25,
+        "theory": [
+          {
+            "title": "Verifica antes de bloquear",
+            "summary": "Un error en ACL o AAA puede dejarte fuera del equipo. Audita siempre conectividad al servidor AAA y configuración activa.",
+            "keyPoints": [
+              "show running-config revela líneas VTY, ACLs y políticas aplicadas.",
+              "Verifica conectividad ICMP hacia tu servidor TACACS+/RADIUS antes de activar AAA."
+            ]
+          }
+        ],
+        "exerciseIds": ["ex-w7-lab-1", "ex-w7-drag-1"]
+      },
+      {
+        "id": "w7-quiz",
+        "worldId": 7,
+        "order": 7,
+        "title": "Quiz Final · Nivel 7",
+        "subtitle": "Supera el desafío de Seguridad CCNA",
+        "durationMin": 6,
+        "xpReward": 120,
+        "coinReward": 50,
+        "isQuiz": true,
+        "theory": [],
+        "exerciseIds": ["ex-w7-mc-1", "ex-w7-spot-1", "ex-w7-fill-1", "ex-w7-drag-1", "ex-w7-order-1", "ex-w7-lab-1"]
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "code": "N8",
+    "title": "Redundancia y Acceso Remoto (WAN)",
+    "subtitle": "FHRP con HSRP Activo/Standby, enlaces WAN dedicados, VPN Site-to-Site IPsec y Nube.",
+    "examDomain": "IP Connectivity & WAN Architecture",
+    "accent": "teal",
+    "icon": "cloud",
+    "topics": [
+      "FHRP: HSRP Activo/Standby y puerta de enlace virtual",
+      "Prioridades, timers y preempt en HSRP",
+      "WAN: conexiones dedicadas, MPLS y VPN Site-to-Site IPsec",
+      "Conectividad empresarial a la nube"
+    ],
+    "lessons": [
+      {
+        "id": "w8-l1",
+        "worldId": 8,
+        "order": 1,
+        "title": "FHRP y HSRP Activo/Standby",
+        "subtitle": "Puerta de enlace siempre disponible",
+        "durationMin": 4,
+        "xpReward": 60,
+        "coinReward": 20,
+        "theory": [
+          {
+            "title": "Elimina el punto único de fallo en la LAN",
+            "summary": "HSRP agrupa dos o más routers bajo una misma dirección IP y MAC virtual para que los hosts nunca pierdan su gateway.",
+            "keyPoints": [
+              "Un router actúa como Active y otro como Standby monitoreando Hellos.",
+              "Prioridad por defecto: 100 (mayor prioridad gana)."
+            ],
+            "diagram": "hsrp-redundancy"
+          }
+        ],
+        "exerciseIds": ["ex-w8-topo-1", "ex-w8-fill-1"]
+      },
+      {
+        "id": "w8-l2",
+        "worldId": 8,
+        "order": 2,
+        "title": "HSRP: Prioridad y Preempt",
+        "subtitle": "Control determinista del router activo",
+        "durationMin": 4,
+        "xpReward": 60,
+        "coinReward": 20,
+        "theory": [
+          {
+            "title": "Recuperación automática con Preempt",
+            "summary": "Si el router principal cae y regresa después, solo retomará el control si tiene configurado 'standby <grupo> preempt'.",
+            "keyPoints": [
+              "standby 10 priority 120 eleva la prioridad sobre el valor defecto 100.",
+              "standby 10 preempt fuerza la recuperación al volver en línea."
+            ]
+          }
+        ],
+        "exerciseIds": ["ex-w8-mc-1", "ex-w8-spot-1"]
+      },
+      {
+        "id": "w8-l3",
+        "worldId": 8,
+        "order": 3,
+        "title": "Diagnóstico de Errores HSRP",
+        "subtitle": "Grupos, versiones y estados Active/Active",
+        "durationMin": 4,
+        "xpReward": 60,
+        "coinReward": 20,
+        "theory": [
+          {
+            "title": "Cuando ambos routers creen ser Active",
+            "summary": "Un número de grupo distinto o una versión HSRP incompatible (v1 vs v2) impide que se reconozcan.",
+            "keyPoints": [
+              "HSRPv1 usa multicast 224.0.0.2; HSRPv2 usa 224.0.0.102 y soporta hasta 4096 grupos.",
+              "Comprueba siempre 'show standby brief'."
+            ]
+          }
+        ],
+        "exerciseIds": ["ex-w8-spot-1", "ex-w8-topo-1"]
+      },
+      {
+        "id": "w8-l4",
+        "worldId": 8,
+        "order": 4,
+        "title": "Enlaces WAN y MPLS",
+        "subtitle": "Conexiones dedicadas vs. Internet corporativo",
+        "durationMin": 4,
+        "xpReward": 55,
+        "coinReward": 15,
+        "theory": [
+          {
+            "title": "Conectar oficinas geográficamente distantes",
+            "summary": "Las empresas combinan circuitos privados con SLA (MPLS, Metro Ethernet) y enlaces de banda ancha más económicos.",
+            "keyPoints": [
+              "MPLS ofrece QoS y SLA privados entre múltiples sedes.",
+              "Internet + VPN ofrece menor costo y despliegue rápido global."
+            ]
+          }
+        ],
+        "exerciseIds": ["ex-w8-match-1", "ex-w8-mc-1"]
+      },
+      {
+        "id": "w8-l5",
+        "worldId": 8,
+        "order": 5,
+        "title": "VPN Site-to-Site (IPsec)",
+        "subtitle": "Confidencialidad, integridad y autenticación en WAN",
+        "durationMin": 4,
+        "xpReward": 60,
+        "coinReward": 20,
+        "theory": [
+          {
+            "title": "Túneles seguros sobre redes públicas",
+            "summary": "IPsec crea túneles cifrados entre gateways de dos sedes usando IKE para negociar claves y ESP para cifrar los paquetes.",
+            "keyPoints": [
+              "Site-to-Site conecta redes enteras de forma transparente para los usuarios.",
+              "Remote Access VPN (ej. TLS/DTLS) conecta laptops de trabajadores remotos."
+            ]
+          }
+        ],
+        "exerciseIds": ["ex-w8-match-1", "ex-w8-fill-1"]
+      },
+      {
+        "id": "w8-l6",
+        "worldId": 8,
+        "order": 6,
+        "title": "Conectividad Empresarial a la Nube",
+        "subtitle": "VPCs, VPN a Cloud y enlaces dedicados",
+        "durationMin": 3,
+        "xpReward": 55,
+        "coinReward": 20,
+        "theory": [
+          {
+            "title": "Extendiendo tu centro de datos al Cloud",
+            "summary": "Las cargas en la nube pública se conectan a tu red corporativa mediante VPN IPsec o circuitos privados dedicados de baja latencia.",
+            "keyPoints": [
+              "Enlace privado dedicado (Direct Connect / ExpressRoute / Interconnect) evita Internet público.",
+              "Alta disponibilidad combina túnel principal dedicado + respaldo VPN IPsec."
+            ]
+          }
+        ],
+        "exerciseIds": ["ex-w8-topo-1", "ex-w8-match-1"]
+      },
+      {
+        "id": "w8-quiz",
+        "worldId": 8,
+        "order": 7,
+        "title": "Quiz Final · Nivel 8",
+        "subtitle": "Consolida Redundancia HSRP, WAN y VPN",
+        "durationMin": 5,
+        "xpReward": 120,
+        "coinReward": 50,
+        "isQuiz": true,
+        "theory": [],
+        "exerciseIds": ["ex-w8-mc-1", "ex-w8-topo-1", "ex-w8-fill-1", "ex-w8-spot-1", "ex-w8-match-1"]
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "code": "N9",
+    "title": "Automatización y Programabilidad",
+    "subtitle": "SDN, Cisco Catalyst Center, APIs REST, JSON y Ansible / Puppet / Chef.",
+    "examDomain": "Automation & Programmability · 10%",
+    "accent": "fuchsia",
+    "icon": "automation",
+    "topics": [
+      "Redes tradicionales vs. SDN: planos de control y datos",
+      "Controladores: Cisco Catalyst Center (antes DNA Center)",
+      "APIs REST (CRUD sobre HTTP) y formato JSON",
+      "Gestión de configuración: Ansible, Puppet y Chef"
+    ],
+    "lessons": [
+      {
+        "id": "w9-l1",
+        "worldId": 9,
+        "order": 1,
+        "title": "Redes Tradicionales vs. SDN",
+        "subtitle": "Separación del plano de control y datos",
+        "durationMin": 4,
+        "xpReward": 60,
+        "coinReward": 20,
+        "theory": [
+          {
+            "title": "El cerebro centralizado de la red moderna",
+            "summary": "En redes tradicionales cada equipo mantiene su propio plano de control vía CLI. SDN centraliza el control en un controlador programable.",
+            "keyPoints": [
+              "Plano de Datos: reenvía paquetes a máxima velocidad en hardware (ASIC).",
+              "Plano de Control: calcula rutas y políticas; SDN lo abstrae al controlador.",
+              "APIs Northbound (hacia apps) y Southbound (hacia switches/routers)."
+            ],
+            "diagram": "sdn-planes"
+          }
+        ],
+        "exerciseIds": ["ex-w9-mc-1", "ex-w9-topo-1"]
+      },
+      {
+        "id": "w9-l2",
+        "worldId": 9,
+        "order": 2,
+        "title": "Cisco Catalyst Center",
+        "subtitle": "Automatización basada en intención (IBN)",
+        "durationMin": 4,
+        "xpReward": 60,
+        "coinReward": 20,
+        "theory": [
+          {
+            "title": "Antes conocido como Cisco DNA Center",
+            "summary": "Catalyst Center actúa como controlador SDN empresarial para diseño, aprovisionamiento automático, políticas SD-Access y telemetría Assurance.",
+            "keyPoints": [
+              "Traduce la intención de negocio en configuraciones homogéneas para cientos de equipos.",
+              "Expone APIs REST Northbound seguras mediante autenticación por token."
+            ],
+            "diagram": "sdn-planes"
+          }
+        ],
+        "exerciseIds": ["ex-w9-topo-1", "ex-w9-order-1"]
+      },
+      {
+        "id": "w9-l3",
+        "worldId": 9,
+        "order": 3,
+        "title": "APIs REST y Verbos HTTP",
+        "subtitle": "Operaciones CRUD sobre HTTP/HTTPS",
+        "durationMin": 4,
+        "xpReward": 60,
+        "coinReward": 20,
+        "theory": [
+          {
+            "title": "Hablando con la red mediante HTTP",
+            "summary": "REST es sin estado (stateless), usa URIs para identificar recursos y verbos HTTP estándar para manipularlos.",
+            "keyPoints": [
+              "POST = Create · GET = Read · PUT/PATCH = Update · DELETE = Delete.",
+              "Códigos clave: 200 OK, 201 Created, 401 Unauthorized, 404 Not Found."
+            ]
+          }
+        ],
+        "exerciseIds": ["ex-w9-match-1", "ex-w9-order-1"]
+      },
+      {
+        "id": "w9-l4",
+        "worldId": 9,
+        "order": 4,
+        "title": "Estructuras de Datos JSON",
+        "subtitle": "Objetos, arrays y pares clave-valor",
+        "durationMin": 3,
+        "xpReward": 55,
+        "coinReward": 15,
+        "theory": [
+          {
+            "title": "El idioma universal de las APIs de red",
+            "summary": "JSON es ligero, legible y estructura la configuración o telemetría en objetos { } y listas [ ].",
+            "keyPoints": [
+              "Claves siempre entre comillas dobles (\"hostname\": \"R1\").",
+              "Soporta strings, números, booleanos, null, objetos anidados y arrays."
+            ],
+            "commandSnippet": "{\n  \"device\": \"R1\",\n  \"interfaces\": [\"Gi0/0\", \"Gi0/1\"],\n  \"ospfEnabled\": true\n}"
+          }
+        ],
+        "exerciseIds": ["ex-w9-order-1", "ex-w9-match-1"]
+      },
+      {
+        "id": "w9-l5",
+        "worldId": 9,
+        "order": 5,
+        "title": "Ansible, Puppet y Chef",
+        "subtitle": "Push vs. Pull y automatización sin agentes",
+        "durationMin": 4,
+        "xpReward": 65,
+        "coinReward": 25,
+        "theory": [
+          {
+            "title": "Configuración como código a escala",
+            "summary": "Las herramientas de gestión garantizan que cientos de switches mantengan exactamente la configuración deseada sin drifts.",
+            "keyPoints": [
+              "Ansible: sin agentes (agentless), modelo Push, Playbooks en YAML sobre SSH.",
+              "Puppet y Chef: basados en agente (modelo Pull), usan Ruby / DSL (Manifests y Recipes)."
+            ]
+          }
+        ],
+        "exerciseIds": ["ex-w9-drag-1", "ex-w9-mc-1"]
+      },
+      {
+        "id": "w9-l6",
+        "worldId": 9,
+        "order": 6,
+        "title": "Preparación Final CCNA 200-301",
+        "subtitle": "Integrando SDN, REST y automatización",
+        "durationMin": 4,
+        "xpReward": 70,
+        "coinReward": 25,
+        "theory": [
+          {
+            "title": "Listo para la certificación 200-301 v1.1",
+            "summary": "La automatización representa el 10% del examen pero marca la diferencia para ingenieros de redes 2025-2026.",
+            "keyPoints": [
+              "Recuerda diferenciar planos (Datos, Control, Gestión).",
+              "Domina CRUD sobre HTTP y las diferencias entre Ansible (Push/YAML) y Puppet/Chef (Pull/Agente)."
+            ]
+          }
+        ],
+        "exerciseIds": ["ex-w9-drag-1", "ex-w9-match-1", "ex-w9-topo-1"]
+      },
+      {
+        "id": "w9-quiz",
+        "worldId": 9,
+        "order": 7,
+        "title": "Quiz Final · Nivel 9",
+        "subtitle": "Corona tu camino hacia CCNA 200-301 v1.1",
+        "durationMin": 6,
+        "xpReward": 150,
+        "coinReward": 75,
+        "isQuiz": true,
+        "theory": [],
+        "exerciseIds": ["ex-w9-mc-1", "ex-w9-topo-1", "ex-w9-match-1", "ex-w9-drag-1", "ex-w9-order-1"]
+      }
+    ]
+  }
+]

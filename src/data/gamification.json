@@ -1,0 +1,134 @@
+{
+  "ranks": [
+    { "level": 1, "minXp": 0, "title": "Aprendiz de Enlace" },
+    { "level": 2, "minXp": 150, "title": "Técnico de Capa 1" },
+    { "level": 3, "minXp": 350, "title": "Operador Ethernet" },
+    { "level": 4, "minXp": 650, "title": "Calculista de Subredes" },
+    { "level": 5, "minXp": 1000, "title": "Especialista VLAN" },
+    { "level": 6, "minXp": 1450, "title": "Navegante OSPF" },
+    { "level": 7, "minXp": 2000, "title": "Guardián ACL & SSH" },
+    { "level": 8, "minXp": 2700, "title": "Arquitecto de Redundancia" },
+    { "level": 9, "minXp": 3500, "title": "Ingeniero SDN" },
+    { "level": 10, "minXp": 4500, "title": "Maestro CCNA 200-301" }
+  ],
+  "achievements": [
+    {
+      "id": "ach-first-packet",
+      "title": "Primer Paquete Enviado",
+      "description": "Completa tu primera lección en PacketPath.",
+      "icon": "packet",
+      "xpBonus": 30,
+      "conditionType": "lessons-completed",
+      "threshold": 1
+    },
+    {
+      "id": "ach-five-lessons",
+      "title": "Enlace Estable",
+      "description": "Completa 5 lecciones o quizzes de CCNA.",
+      "icon": "switch",
+      "xpBonus": 60,
+      "conditionType": "lessons-completed",
+      "threshold": 5
+    },
+    {
+      "id": "ach-perfect-frame",
+      "title": "Trama Sin Colisiones",
+      "description": "Termina una lección con 100% de precisión.",
+      "icon": "shield",
+      "xpBonus": 50,
+      "conditionType": "perfect-lesson",
+      "threshold": 1
+    },
+    {
+      "id": "ach-cli-initiate",
+      "title": "Privileged EXEC",
+      "description": "Supera tu primer laboratorio en la terminal Cisco IOS.",
+      "icon": "terminal",
+      "xpBonus": 50,
+      "conditionType": "labs-completed",
+      "threshold": 1
+    },
+    {
+      "id": "ach-cli-master",
+      "title": "Operador CLI Pro",
+      "description": "Supera 3 laboratorios diferentes en la terminal IOS.",
+      "icon": "router",
+      "xpBonus": 120,
+      "conditionType": "labs-completed",
+      "threshold": 3
+    },
+    {
+      "id": "ach-streak-3",
+      "title": "Keepalive Constante",
+      "description": "Mantén una racha de estudio de 3 días seguidos.",
+      "icon": "flame",
+      "xpBonus": 75,
+      "conditionType": "streak-days",
+      "threshold": 3
+    },
+    {
+      "id": "ach-xp-500",
+      "title": "Ancho de Banda 500",
+      "description": "Acumula 500 XP en tu ruta CCNA.",
+      "icon": "bolt",
+      "xpBonus": 80,
+      "conditionType": "total-xp",
+      "threshold": 500
+    },
+    {
+      "id": "ach-world-clear",
+      "title": "Dominio de Mundo",
+      "description": "Completa el Quiz Final de al menos un Mundo.",
+      "icon": "crown",
+      "xpBonus": 150,
+      "conditionType": "world-completed",
+      "threshold": 1
+    }
+  ],
+  "weeklyMissions": [
+    {
+      "id": "mis-lessons-3",
+      "title": "Completa 3 lecciones",
+      "description": "Avanza en cualquier mundo del temario 200-301 v1.1.",
+      "metric": "lessons",
+      "target": 3,
+      "coinReward": 45,
+      "xpReward": 60
+    },
+    {
+      "id": "mis-xp-200",
+      "title": "Consigue 200 XP",
+      "description": "Suma XP completando lecciones, quizzes o repasos.",
+      "metric": "xp",
+      "target": 200,
+      "coinReward": 50,
+      "xpReward": 75
+    },
+    {
+      "id": "mis-lab-1",
+      "title": "Domina 1 laboratorio IOS",
+      "description": "Completa un reto de terminal CLI dentro de una lección o en Práctica.",
+      "metric": "labs",
+      "target": 1,
+      "coinReward": 60,
+      "xpReward": 80
+    },
+    {
+      "id": "mis-perfect-2",
+      "title": "2 rondas sin errores",
+      "description": "Alcanza 100% de precisión en dos lecciones.",
+      "metric": "perfect",
+      "target": 2,
+      "coinReward": 80,
+      "xpReward": 100
+    }
+  ],
+  "leaderboardPeers": [
+    { "id": "peer-1", "name": "Sofía Mendoza", "role": "Arquitecta OSPF", "xp": 1480, "streak": 12 },
+    { "id": "peer-2", "name": "Diego Morales", "role": "Especialista VLAN", "xp": 1090, "streak": 9 },
+    { "id": "peer-3", "name": "Valeria Cruz", "role": "Calculista de Subredes", "xp": 740, "streak": 6 },
+    { "id": "peer-4", "name": "Mateo Herrera", "role": "Operador Ethernet", "xp": 410, "streak": 4 },
+    { "id": "peer-5", "name": "Camila Rojas", "role": "Técnico de Capa 1", "xp": 210, "streak": 3 },
+    { "id": "peer-6", "name": "Lucas Paredes", "role": "Aprendiz de Enlace", "xp": 95, "streak": 2 }
+  ]
+}

@@ -1,0 +1,283 @@
+{
+  "aviso": "Aviso orientativo: las capacidades, throughput y configuraciones mostradas en este catálogo tienen fines educativos para CCNA 200-301 v1.1. Consulta siempre las hojas de datos (datasheets) oficiales de Cisco para proyectos en producción.",
+  "conceptosRapidos": [
+    {
+      "id": "l2-vs-l3",
+      "titulo": "Switch L2 vs. Switch L3 (Multicapa)",
+      "resumen": "Un switch L2 conmuta tramas por dirección MAC dentro de cada VLAN. Un switch L3 añade enrutamiento IP en hardware (ASIC) mediante interfaces SVI o puertos enrutados (no switchport).",
+      "pistaVisual": "En la nomenclatura Catalyst moderna, las licencias Network Essentials vs. Network Advantage suelen marcar las capacidades avanzadas de Capa 3."
+    },
+    {
+      "id": "poe-guide",
+      "titulo": "PoE, PoE+ y UPOE",
+      "resumen": "PoE (802.3af) entrega hasta 15.4 W, PoE+ (802.3at) hasta 30 W y UPOE/802.3bt llega a 60–90 W por puerto RJ-45 para APs Wi-Fi 6E/7, cámaras PTZ y teléfonos IP.",
+      "pistaVisual": "En los códigos de switches Cisco, la letra P suele indicar PoE+, U indica UPOE y T indica solo datos sin PoE."
+    },
+    {
+      "id": "sfp-vs-rj45",
+      "titulo": "SFP / SFP+ vs. RJ-45",
+      "resumen": "RJ-45 usa cable de cobre hasta 100 m (ideal para usuarios finales). Las jaulas SFP (1G) y SFP+ (10G) admiten transceptores ópticos de fibra para uplinks rápidos o largas distancias.",
+      "pistaVisual": "Los uplinks SFP/SFP+ suelen agruparse en el extremo derecho del panel frontal del switch (módulos fijos o intercambiables)."
+    },
+    {
+      "id": "stacking",
+      "titulo": "Stacking (StackWise)",
+      "resumen": "Permite interconectar varios switches Catalyst con cables traseros dedicados de ultra alta velocidad para que operen como un único switch lógico con una sola IP de gestión.",
+      "pistaVisual": "Busca los conectores traseros metálicos StackWise y los LEDs frontales MST (Master/Active) que muestran qué unidad lidera la pila."
+    },
+    {
+      "id": "chassis-vs-fixed",
+      "titulo": "Chasis Modular vs. Formato Fijo",
+      "resumen": "Los equipos fijos (1U/2U como Catalyst 9200/9300) tienen un número cerrado de puertos (24/48). Los chasis modulares (ej. Catalyst 9400/9600) aceptan tarjetas de línea y supervisoras redundantes.",
+      "pistaVisual": "Un switch fijo ocupa 1U en el rack; un chasis modular ocupa de 4U a 14U con bahías verticales u horizontales intercambiables."
+    },
+    {
+      "id": "nomenclatura",
+      "titulo": "Cómo leer un modelo Cisco (Ej. C9300-48P-A)",
+      "resumen": "C9300 = familia Catalyst 9300 · 48 = 48 puertos de acceso · P = soporte PoE+ (T = datos, U = UPOE) · A = licencia Network Advantage (E = Essentials).",
+      "pistaVisual": "Con esta regla rápida puedes deducir el rol y las capacidades de casi cualquier Catalyst con solo leer su etiqueta frontal."
+    }
+  ],
+  "equipos": [
+    {
+      "id": "cisco-isr-4331",
+      "nombre": "Cisco ISR 4331",
+      "familia": "Integrated Services Router (ISR 4000)",
+      "categoria": "Router",
+      "accent": "blue",
+      "visualType": "router-1u",
+      "usoTipico": "Router de borde para sucursales medianas que integra enrutamiento WAN, VPN IPsec, voz y servicios de seguridad.",
+      "nomenclatura": "ISR = Integrated Services Router · 43xx = serie media de sucursal · 31 = 1U con 3 puertos GE integrados y ranuras NIM.",
+      "pistasVisuales": "Chasis 1U azul-grisáceo, 2 ranuras modulares NIM a la izquierda, 3 puertos Gigabit combo (RJ-45/SFP) y LEDs SYS/ACT/POE.",
+      "capacidades": {
+        "capa": "Capa 3 (Routing + Servicios WAN/Seguridad)",
+        "puertos": "3 puertos Gigabit Ethernet integrados (2 combo RJ-45/SFP + 1 SFP)",
+        "poe": "Opcional mediante módulo NIM de switch integrado",
+        "uplinks": "SFP 1G + módulos WAN NIM (serial, LTE, Ethernet)",
+        "throughput": "~100 Mbps base hasta 300 Mbps con licencia Performance"
+      },
+      "datoCurioso": "Los ISR 4000 separan físicamente el plano de control y el plano de datos en núcleos de CPU distintos para que el tráfico nunca congele la CLI.",
+      "enExamenCCNA": "Clásico router de laboratorio para practicar NAT/PAT, OSPF, rutas estáticas flotantes, DHCP Relay y túneles VPN Site-to-Site."
+    },
+    {
+      "id": "cisco-asr-1001x",
+      "nombre": "Cisco ASR 1001-X",
+      "familia": "Aggregation Services Router (ASR 1000)",
+      "categoria": "Router",
+      "accent": "indigo",
+      "visualType": "router-asr",
+      "usoTipico": "Router de agregación WAN en sede central, borde de Internet empresarial (BGP) y concentrador masivo de VPN IPsec.",
+      "nomenclatura": "ASR = Aggregation Services Router · 1001-X = formato compacto 1U con puertos 10G integrados y procesador QFP.",
+      "pistasVisuales": "Panel frontal 1U de alta densidad con 6 puertos SFP 1G + 2 puertos SFP+ 10G fijos, bahía SPA y doble fuente redundante.",
+      "capacidades": {
+        "capa": "Capa 3 Avanzada (BGP, MPLS, IPsec masivo)",
+        "puertos": "6x SFP (1G) + 2x SFP+ (10G) integrados",
+        "poe": "No aplica (equipo de borde/agregación)",
+        "uplinks": "10G SFP+ nativos + bahía de expansión SPA",
+        "throughput": "~2.5 Gbps base escalable hasta 20 Gbps"
+      },
+      "datoCurioso": "Utiliza el procesador Quantum Flow Processor (QFP) diseñado por Cisco para inspeccionar y cifrar millones de paquetes por segundo.",
+      "enExamenCCNA": "Referencia habitual cuando se explica redundancia WAN con HSRP en la sede central, conectividad MPLS y enlaces dedicados Cloud."
+    },
+    {
+      "id": "cisco-cat-8200",
+      "nombre": "Cisco Catalyst 8200 / 8300",
+      "familia": "Catalyst 8000 Edge Platforms",
+      "categoria": "Router",
+      "accent": "cyan",
+      "visualType": "router-1u",
+      "usoTipico": "Sucesor moderno de los ISR 4000 pensado para SD-WAN, conectividad multinube (Cloud Edge) y seguridad SASE.",
+      "nomenclatura": "C8200 / C8300 = plataforma de borde IOS XE · L = variante ligera · 1N4T = 1 ranura NIM y 4 puertos WAN 1G.",
+      "pistasVisuales": "Acabado plateado moderno serie Catalyst, puertos WAN 1G/10G, bahías NIM/SM para 5G/LTE y botón LED frontal de modo.",
+      "capacidades": {
+        "capa": "Capa 3 + SD-WAN nativo (IOS XE)",
+        "puertos": "4x 1G WAN (C8200) hasta 2x 10G + 4x 1G (C8300)",
+        "poe": "Opcional vía módulos de expansión",
+        "uplinks": "SFP / SFP+ 10G + módulos celulares 5G",
+        "throughput": "~1 Gbps IPsec (C8200) hasta >10 Gbps (C8300)"
+      },
+      "datoCurioso": "Puede operar tanto en modo autónomo IOS XE tradicional como en modo controlador SD-WAN cambiando su imagen/modo sin cambiar hardware.",
+      "enExamenCCNA": "Clave en el temario 2025–2026 al estudiar acceso remoto moderno, conectividad a la nube y transición hacia redes programables SDN."
+    },
+    {
+      "id": "cisco-cat-2960x",
+      "nombre": "Cisco Catalyst 2960-X",
+      "familia": "Catalyst 2960 Access Switches",
+      "categoria": "Switch",
+      "accent": "emerald",
+      "visualType": "switch-24",
+      "usoTipico": "Switch de acceso Capa 2 icónico en campus, escuelas y oficinas para conectar estaciones de trabajo y teléfonos IP.",
+      "nomenclatura": "WS-C2960X-24PS-L · 24 = puertos · P = PoE+ · S = uplinks SFP · L = imagen LAN Base.",
+      "pistasVisuales": "Chasis 1U con 24 o 48 puertos RJ-45, 2 o 4 puertos SFP/SFP+ a la derecha y columna de LEDs SYST/STAT/DUPLX/SPEED/POE.",
+      "capacidades": {
+        "capa": "Capa 2 (con enrutamiento estático básico en LAN Base)",
+        "puertos": "24 o 48 puertos Gigabit RJ-45",
+        "poe": "Modelos PoE+ (hasta 370 W o 740 W totales)",
+        "uplinks": "2x o 4x SFP (1G) o 2x SFP+ (10G)",
+        "throughput": "Capacidad de reenvío ~71–107 Mpps según modelo"
+      },
+      "datoCurioso": "Durante más de una década fue el switch físico más presente en laboratorios de academia Cisco Networking Academy en todo el mundo.",
+      "enExamenCCNA": "Protagonista ideal para practicar VLANs, 802.1Q Trunk, EtherChannel LACP, STP/RSTP, PortFast, BPDU Guard y Port Security."
+    },
+    {
+      "id": "cisco-cat-3560cx",
+      "nombre": "Cisco Catalyst 3560-CX",
+      "familia": "Catalyst Compact Switches",
+      "categoria": "Switch",
+      "accent": "teal",
+      "visualType": "switch-compact",
+      "usoTipico": "Switch compacto sin ventiladores (silencioso) para aulas, salas de juntas, clínicas o escritorios fuera del cuarto de rack.",
+      "nomenclatura": "WS-C3560CX-8PC-S · 8 = puertos GE · P = PoE+ · C = compacto · S = IP Base (L3).",
+      "pistasVisuales": "Formato pequeño de medio ancho de rack, diseño fanless (sin rejillas ruidosas) y 2 uplinks combo/SFP+ en la parte derecha.",
+      "capacidades": {
+        "capa": "Capa 2 y Capa 3 (SVIs, rutas estáticas, OSPF limitado)",
+        "puertos": "8 o 12 puertos Gigabit Ethernet",
+        "poe": "PoE+ hasta 240 W (modelos con PoE Pass-Through)",
+        "uplinks": "2x SFP (1G) o 2x SFP+ (10G) + puertos cobre",
+        "throughput": "~24–32 Gbps de capacidad de conmutación"
+      },
+      "datoCurioso": "Algunos modelos soportan PoE Pass-Through: el propio switch puede encenderse recibiendo energía PoE desde el switch principal sin enchufe de pared.",
+      "enExamenCCNA": "Perfecto para entender la diferencia entre un switch Capa 2 y un switch multicapa Capa 3 capaz de crear SVIs con ip routing."
+    },
+    {
+      "id": "cisco-cat-9200",
+      "nombre": "Cisco Catalyst 9200 / 9200L",
+      "familia": "Catalyst 9000 Series",
+      "categoria": "Switch",
+      "accent": "violet",
+      "visualType": "switch-48",
+      "usoTipico": "Switch de acceso empresarial moderno con IOS XE preparado para automatización, telemetría y seguridad avanzada en sucursales.",
+      "nomenclatura": "C9200L-48P-4X · L = uplinks fijos · 48P = 48 puertos PoE+ · 4X = 4 uplinks 10G SFP+.",
+      "pistasVisuales": "Frontal metálico gris claro con LED azul Beacon, botón Mode a la izquierda y 4 jaulas SFP/SFP+ fijas (9200L) o modulares (9200).",
+      "capacidades": {
+        "capa": "Capa 2 y Capa 3 (OSPF, SVIs, soporte SD-Access)",
+        "puertos": "24 o 48 puertos Gigabit Ethernet",
+        "poe": "PoE+ hasta 740 W con fuentes redundantes opcionales",
+        "uplinks": "4x 1G SFP o 4x 10G SFP+ (25G en modelos modulares)",
+        "throughput": "Hasta ~176 Gbps de capacidad de conmutación"
+      },
+      "datoCurioso": "Ejecuta Cisco IOS XE sobre base Linux, lo que habilita APIs RESTCONF/NETCONF nativas y telemetría en tiempo real hacia Catalyst Center.",
+      "enExamenCCNA": "Representa la generación actual 2025–2026 para VLANs, DHCP Snooping, DAI, 802.1X y gestión automatizada por API."
+    },
+    {
+      "id": "cisco-cat-9300",
+      "nombre": "Cisco Catalyst 9300",
+      "familia": "Catalyst 9000 Flagship Access",
+      "categoria": "Switch",
+      "accent": "fuchsia",
+      "visualType": "switch-48",
+      "usoTipico": "Switch apilable insignia de campus empresarial para acceso de alta densidad, Multigigabit Wi-Fi 6E/7 y distribución L3.",
+      "nomenclatura": "C9300-48U-A · 48 = puertos · U = UPOE (60W) · A = Network Advantage (routing completo y SD-Access).",
+      "pistasVisuales": "Chasis 1U robusto, módulo de uplink intercambiable a la derecha (10G/25G/40G), puertos StackWise-480/1T traseros y StackPower.",
+      "capacidades": {
+        "capa": "Capa 2 / Capa 3 Completa (OSPF, EIGRP, BGP, SD-Access)",
+        "puertos": "24 o 48 puertos (1G o Multigigabit 2.5G/5G/10G)",
+        "poe": "PoE+, UPOE (60W) y UPOE+ (90W por puerto)",
+        "uplinks": "Módulos intercambiables 4x10G, 8x10G, 2x40G o 25G",
+        "throughput": "Hasta ~480 Gbps–1 Tbps de ancho de banda de pila StackWise"
+      },
+      "datoCurioso": "Con StackPower los switches de una pila comparten físicamente sus fuentes de energía como un pool común eléctrico redundante.",
+      "enExamenCCNA": "Referente clave para explicar stacking, switch multicapa L3, alimentación UPOE para APs modernos e integración con Cisco Catalyst Center."
+    },
+    {
+      "id": "cisco-asa-5506",
+      "nombre": "Cisco ASA 5506-X / 5516-X",
+      "familia": "Adaptive Security Appliance (ASA)",
+      "categoria": "Firewall",
+      "accent": "rose",
+      "visualType": "firewall-1u",
+      "usoTipico": "Firewall stateful clásico y concentrador VPN (AnyConnect / Site-to-Site IPsec) ampliamente desplegado en redes heredadas.",
+      "nomenclatura": "ASA = Adaptive Security Appliance · 5506-X (escritorio pequeño) / 5516-X (rack 1U de mediana empresa).",
+      "pistasVisuales": "Chasis compacto negro/plateado con 8 puertos Gigabit numerados 1/1 a 1/8, LEDs POWER/STATUS/ACTIVE/VPN y puerto MGMT dedicado.",
+      "capacidades": {
+        "capa": "Capas 3–4 Stateful (+ servicios FirePOWER opcionales)",
+        "puertos": "8 puertos Gigabit Ethernet + 1 puerto de gestión",
+        "poe": "No aplica",
+        "uplinks": "Gigabit Ethernet (SFP en modelos superiores)",
+        "throughput": "~750 Mbps stateful (5506-X) hasta ~1.8 Gbps (5516-X)"
+      },
+      "datoCurioso": "En los ASA tradicionales el concepto de 'Security Level' (0 afuera, 100 adentro) decide automáticamente la dirección permitida del tráfico.",
+      "enExamenCCNA": "Te ayuda a contrastar un firewall stateful clásico frente a un NGFW moderno con inspección profunda de Capa 7 e IPS."
+    },
+    {
+      "id": "cisco-firepower-1120",
+      "nombre": "Cisco Secure Firewall 1120 (Firepower)",
+      "familia": "Secure Firewall / Firepower 1000 & 2100",
+      "categoria": "Firewall",
+      "accent": "rose",
+      "visualType": "firewall-1u",
+      "usoTipico": "Next-Generation Firewall (NGFW) moderno para proteger el perímetro con IPS, filtrado URL, antimalware e inspección TLS.",
+      "nomenclatura": "FPR1120-NGFW-K9 · FPR = Firepower · 1120 = serie sucursal/pyme · K9 = capacidades criptográficas fuertes.",
+      "pistasVisuales": "Formato 1U estilizado con 8 puertos RJ-45 + 4 puertos SFP, LED azul de estado, puerto de consola y gestión centralizada FMC/FDM.",
+      "capacidades": {
+        "capa": "Capas 3 a 7 (NGFW: App Visibility, IPS, URL Filtering)",
+        "puertos": "8x RJ-45 Gigabit + 4x SFP 1G",
+        "poe": "No aplica",
+        "uplinks": "4x SFP integrados",
+        "throughput": "~2.3 Gbps con inspección Firewall + AVC + IPS activa"
+      },
+      "datoCurioso": "Puede recibir inteligencia de amenazas en tiempo real de Cisco Talos para bloquear campañas maliciosas minutos después de descubrirse.",
+      "enExamenCCNA": "Ejemplo directo del objetivo de examen sobre Next-Generation Firewalls (NGFW), IPS y defensa en profundidad."
+    },
+    {
+      "id": "cisco-cat-9120ax",
+      "nombre": "Cisco Catalyst 9120AX",
+      "familia": "Catalyst 9100 Wireless Access Points",
+      "categoria": "Wireless",
+      "accent": "cyan",
+      "visualType": "ap-ceiling",
+      "usoTipico": "Access Point empresarial Wi-Fi 6 (802.11ax) para oficinas de alta densidad gestionado por WLC mediante túneles CAPWAP.",
+      "nomenclatura": "C9120AXI-B · 9120 = gama empresarial · AX = Wi-Fi 6 · I = antenas internas (E = externas) · B = dominio regulatorio.",
+      "pistasVisuales": "Carcasa blanca cuadrada de montaje en techo con un único LED multicolor central (verde = normal, azul = clientes conectados, rojo = fallo).",
+      "capacidades": {
+        "capa": "Capa 2 / Radio RF (Split-MAC con WLC)",
+        "puertos": "1x Multigigabit RJ-45 (100M/1G/2.5G) + consola",
+        "poe": "Alimentado por PoE+ (802.3at) — sin adaptador externo",
+        "uplinks": "2.5G mGig sobre cableado Cat 5e/6 existente",
+        "throughput": "Doble banda 2.4 / 5 GHz (4x4 MU-MIMO + OFDMA)"
+      },
+      "datoCurioso": "Su LED central cambia de verde fijo a azul fijo en el instante en que al menos un cliente Wi-Fi se asocia al Access Point.",
+      "enExamenCCNA": "Esencial para visualizar APs ligeros (LAP), alimentación PoE+, túneles CAPWAP, canales no solapados y cifrado WPA3."
+    },
+    {
+      "id": "cisco-wlc-9800l",
+      "nombre": "Cisco Catalyst 9800-L",
+      "familia": "Catalyst 9800 Wireless LAN Controllers",
+      "categoria": "Wireless",
+      "accent": "amber",
+      "visualType": "wlc-compact",
+      "usoTipico": "Controlador centralizado (WLC) para sucursales y campus medianos que gestiona hasta 250 Access Points y 5,000 clientes.",
+      "nomenclatura": "C9800-L-F-K9 · L = compacto de entrada · F = uplinks de fibra 10G (C = cobre mGig) · K9 = cifrado.",
+      "pistasVisuales": "Chasis compacto de medio ancho (dos caben lado a lado en 1U para alta disponibilidad), puertos RP de redundancia y uplinks 10G.",
+      "capacidades": {
+        "capa": "Controlador WLAN IOS XE (CAPWAP + Gestión Central)",
+        "puertos": "2x 10G SFP+ (versión F) o 4x 2.5G mGig (versión C) + RP",
+        "poe": "No aplica (recibe tráfico CAPWAP desde switches PoE)",
+        "uplinks": "10G SFP+ para túneles CAPWAP agregados",
+        "throughput": "Hasta ~5 Gbps de tráfico inalámbrico agregado"
+      },
+      "datoCurioso": "Permite realizar actualizaciones 'hitless' de software sin desconectar a los usuarios Wi-Fi al combinar dos 9800-L en par SSO.",
+      "enExamenCCNA": "Protagonista de los laboratorios conceptuales de WLAN: configuración de SSIDs, WPA2/WPA3, 802.1X RADIUS y modos Local/FlexConnect."
+    },
+    {
+      "id": "cisco-ise",
+      "nombre": "Cisco ISE (Identity Services Engine)",
+      "familia": "Network Access Control & AAA",
+      "categoria": "Seguridad",
+      "accent": "indigo",
+      "visualType": "server-appliance",
+      "usoTipico": "Servidor AAA centralizado (RADIUS y TACACS+) que decide quién y qué dispositivo puede conectarse a la red cableada o Wi-Fi.",
+      "nomenclatura": "SNS-3715 / 3755 (appliance físico) o VM virtual · ISE = Identity Services Engine.",
+      "pistasVisuales": "Appliance de servidor 1U con puertos de gestión dedicados, fuentes redundantes y consola web basada en políticas Zero Trust.",
+      "capacidades": {
+        "capa": "Plano de Seguridad y Políticas (AAA / 802.1X / Profiling)",
+        "puertos": "Interfaces Gigabit/10G de servidor hacia red de gestión",
+        "poe": "No aplica",
+        "uplinks": "Redundancia NIC activa/respaldo",
+        "throughput": "Gestiona desde miles hasta cientos de miles de sesiones concurrentes"
+      },
+      "datoCurioso": "Puede perfilar automáticamente si conectaste una impresora, un teléfono IP o una laptop y mover el puerto del switch a la VLAN correcta al instante.",
+      "enExamenCCNA": "Respuesta clásica al conectar los conceptos de AAA (RADIUS para 802.1X inalámbrico/cableado y TACACS+ para administración de routers/switches)."
+    }
+  ]
+}

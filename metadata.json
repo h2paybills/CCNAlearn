@@ -1,0 +1,6 @@
+{
+  "name": "PacketPath CCNA",
+  "description": "Plataforma interactiva y gamificada gratuita para dominar Cisco CCNA 200-301 v1.1 en 9 niveles progresivos con laboratorios IOS y práctica de subnetting.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
